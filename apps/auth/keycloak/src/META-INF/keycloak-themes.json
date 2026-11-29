@@ -1,0 +1,5 @@
+{
+  "themes": [
+    { "name": "3t-ledger", "types": ["login"] }
+  ]
+}

@@ -50,3 +50,7 @@ declare module 'profile/Profile' {
   const Profile: import('react').ComponentType<{ section?: Section }>;
   export default Profile;
 }
+
+declare module 'auth/Auth' {
+  export default function Auth(): import('react').ReactElement;
+}

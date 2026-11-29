@@ -17,6 +17,7 @@ func (s *Service) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/v1/session", s.sessionHTTP)
 	mux.HandleFunc("GET /api/v1/session/csrf", s.bootstrapHTTP)
 	mux.HandleFunc("GET /api/v1/auth/start", s.startHTTP)
+	mux.HandleFunc("GET /api/v1/auth/register", s.registerHTTP)
 	mux.HandleFunc("GET /api/v1/auth/callback", s.callbackHTTP)
 	mux.HandleFunc("POST /api/v1/session/logout", s.logoutHTTP)
 }
@@ -47,17 +48,29 @@ func (s *Service) bootstrapHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Service) startHTTP(w http.ResponseWriter, r *http.Request) {
-	_, credentials, err := s.Bootstrap(r.Context(), readCredentials(r))
+	s.startAuthHTTP(w, r, false)
+}
+
+func (s *Service) registerHTTP(w http.ResponseWriter, r *http.Request) {
+	s.startAuthHTTP(w, r, true)
+}
+
+func (s *Service) startAuthHTTP(w http.ResponseWriter, r *http.Request, register bool) {
+	ttl := bootstrapTTL
+	if register {
+		ttl = registrationTTL
+	}
+	_, credentials, err := s.bootstrap(r.Context(), readCredentials(r), ttl)
 	if err != nil {
 		s.fail(w, r, err)
 		return
 	}
-	location, err := s.Start(r.Context(), credentials)
+	location, err := s.Start(r.Context(), credentials, register)
 	if err != nil {
 		s.fail(w, r, err)
 		return
 	}
-	setCredentials(w, credentials, int(bootstrapTTL/time.Second))
+	setCredentials(w, credentials, int(ttl/time.Second))
 	http.Redirect(w, r, location, http.StatusSeeOther)
 }
 

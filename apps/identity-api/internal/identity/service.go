@@ -20,9 +20,10 @@ import (
 )
 
 const (
-	bootstrapTTL = 10 * time.Minute
-	loginTTL     = 5 * time.Minute
-	sessionTTL   = 12 * time.Hour
+	bootstrapTTL    = 10 * time.Minute
+	loginTTL        = 5 * time.Minute
+	registrationTTL = 30 * time.Minute
+	sessionTTL      = 12 * time.Hour
 )
 
 var ErrUnauthenticated = errors.New("session required")
@@ -79,25 +80,29 @@ func (s *Service) Session(ctx context.Context, credentials Credentials) (Session
 }
 
 func (s *Service) Bootstrap(ctx context.Context, credentials Credentials) (Session, Credentials, error) {
+	return s.bootstrap(ctx, credentials, bootstrapTTL)
+}
+
+func (s *Service) bootstrap(ctx context.Context, credentials Credentials, ttl time.Duration) (Session, Credentials, error) {
 	session, err := s.Session(ctx, credentials)
-	if err == nil {
+	if err == nil && (session.User != nil || ttl == bootstrapTTL) {
 		return session, credentials, nil
 	}
-	if !errors.Is(err, ErrUnauthenticated) {
+	if err != nil && !errors.Is(err, ErrUnauthenticated) {
 		return Session{}, Credentials{}, err
 	}
 	credentials, err = newCredentials()
 	if err != nil {
 		return Session{}, Credentials{}, err
 	}
-	_, err = s.db.Exec(ctx, `INSERT INTO sessions(token_hash,csrf_hash,expires_at) VALUES($1,$2,$3)`, hash(credentials.Token), hash(credentials.CSRF), time.Now().Add(bootstrapTTL))
+	_, err = s.db.Exec(ctx, `INSERT INTO sessions(token_hash,csrf_hash,expires_at) VALUES($1,$2,$3)`, hash(credentials.Token), hash(credentials.CSRF), time.Now().Add(ttl))
 	if err != nil {
 		return Session{}, Credentials{}, fmt.Errorf("create bootstrap session: %w", err)
 	}
 	return Session{CSRFToken: credentials.CSRF}, credentials, nil
 }
 
-func (s *Service) Start(ctx context.Context, credentials Credentials) (string, error) {
+func (s *Service) Start(ctx context.Context, credentials Credentials, register bool) (string, error) {
 	state, err := randomToken()
 	if err != nil {
 		return "", err
@@ -111,12 +116,18 @@ func (s *Service) Start(ctx context.Context, credentials Credentials) (string, e
 		return "", err
 	}
 	verifier := oauth2.GenerateVerifier()
+	ttl := loginTTL
+	options := []oauth2.AuthCodeOption{oidc.Nonce(nonce), oauth2.S256ChallengeOption(verifier)}
+	if register {
+		ttl = registrationTTL
+		options = append(options, oauth2.SetAuthURLParam("prompt", "create"))
+	}
 	_, err = s.db.Exec(ctx, `INSERT INTO login_transactions(id,session_hash,state_hash,nonce_hash,pkce_verifier,expires_at)
-        VALUES($1,$2,$3,$4,$5,$6)`, id, hash(credentials.Token), hash(state), hash(nonce), verifier, time.Now().Add(loginTTL))
+        VALUES($1,$2,$3,$4,$5,$6)`, id, hash(credentials.Token), hash(state), hash(nonce), verifier, time.Now().Add(ttl))
 	if err != nil {
 		return "", fmt.Errorf("create login transaction: %w", err)
 	}
-	return s.oauth.AuthCodeURL(state, oidc.Nonce(nonce), oauth2.S256ChallengeOption(verifier)), nil
+	return s.oauth.AuthCodeURL(state, options...), nil
 }
 
 func (s *Service) Callback(ctx context.Context, credentials Credentials, state, code string) (Credentials, error) {

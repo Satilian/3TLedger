@@ -1,0 +1,16 @@
+# Local
+.DS_Store
+*.local
+*.log*
+.env
+
+# Dist
+node_modules
+dist/
+dist-keycloak/
+.rspack-*/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea

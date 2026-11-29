@@ -42,3 +42,29 @@
   outline: 2px solid #4338ca;
   outline-offset: 4px;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.signUp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid #c7c9e5;
+  border-radius: 8px;
+  color: #312e81;
+  font-weight: 600;
+}
+
+.signUp:hover {
+  background: #eef2ff;
+}
+
+.signUp:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 4px;
+}

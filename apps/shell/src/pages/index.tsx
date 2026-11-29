@@ -1,7 +1,7 @@
+import Auth from 'auth/Auth';
 import { RouterProvider, RouterProviderProps } from '@satilian/router';
 import { HydrationBoundary, QueryClient, QueryClientProvider, type DehydratedState } from '@tanstack/react-query';
 import { getQueryClient } from 'src/utils';
-import LandingPage from './landing';
 import { routesConfig } from './routes';
 
 declare global {
@@ -25,7 +25,7 @@ export default function App({
   query,
   ...props
 }: Props) {
-  if (!authenticated) return <LandingPage />;
+  if (!authenticated) return <Auth />;
 
   const initialState = typeof window !== 'undefined' ? window.__initialState : props.initialState;
   const dehydrated = typeof window !== 'undefined' ? window.__dehydratedClient : undefined;

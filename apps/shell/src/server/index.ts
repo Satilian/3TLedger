@@ -3,6 +3,7 @@ import express from 'express';
 import expressStaticGzip from 'express-static-gzip';
 import { createServer } from 'node:http';
 import { resolve } from 'node:path';
+import { hasAuthenticatedSession } from './session';
 import ssr from './ssr';
 import { initWebSocket } from './websocket';
 
@@ -16,9 +17,6 @@ if (isDev) {
     .then((mod) => mod.install())
     .catch((error) => console.error('Could not enable source maps:', error));
   app.use('/__shell_dev', express.static('dist/client/static'));
-  app.get('/api/v1/auth/start', (_req, res) => {
-    res.set('Cache-Control', 'no-store').redirect(302, 'https://localhost:3443/api/v1/auth/start');
-  });
   initWebSocket(server);
 }
 
@@ -37,6 +35,25 @@ app.use(
   },
 );
 app.use(cookieParser());
+
+for (const [route, endpoint] of [
+  ['/auth/sign-in', '/api/v1/auth/start'],
+  ['/auth/sign-up', '/api/v1/auth/register'],
+]) {
+  app.get(route, async (req, res) => {
+    const destination = await hasAuthenticatedSession(req)
+      ? '/'
+      : isDev ? `https://localhost:3443${endpoint}` : endpoint;
+    res.set('Cache-Control', 'no-store').redirect(302, destination);
+  });
+
+  if (isDev) {
+    app.get(endpoint, (_req, res) => {
+      res.set('Cache-Control', 'no-store').redirect(302, `https://localhost:3443${endpoint}`);
+    });
+  }
+}
+
 app.use(ssr);
 
 const handleError: express.ErrorRequestHandler = (error: unknown, _req, res, next) => {
