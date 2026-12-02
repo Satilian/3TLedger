@@ -1,5 +1,15 @@
 # mobile
 
+## Run on Android or iOS
+
+```sh
+flutter run --dart-define=SHELL_URL=https://ledger.example.com --dart-define=AUTH_ORIGIN=https://auth.example.com
+```
+
+Use the deployed Shell URL and the Keycloak origin for the same environment. Omit
+`AUTH_ORIGIN` if Keycloak uses the Shell origin. The WebView uses the existing
+Shell sign-in and sign-out flows and retains its website data across launches.
+
 A new Flutter project.
 
 ## Getting Started
