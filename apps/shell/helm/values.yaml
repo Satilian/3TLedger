@@ -20,5 +20,6 @@ config:
   PORT: 3000
   AUTH_GATEWAY_URL: http://api-gateway-3tledger
   SSR_CACHE_ENABLED: false
+  MOBILE_ANDROID_CERT_SHA256: "50:41:9F:F2:F9:35:8A:90:BA:56:8C:54:11:29:1D:1F:E6:CD:B4:5A:3A:F1:42:40:0E:F2:8E:29:A4:FC:BE:25"
 
 imagePullSecrets: []
