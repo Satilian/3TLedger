@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -79,18 +80,97 @@ class _ShellView extends StatefulWidget {
 }
 
 class _ShellViewState extends State<_ShellView> {
+  static const _lockDelay = Duration(seconds: 30);
+
   late final WebViewController _controller;
   late final ShellBridge _bridge;
+  late final AppLifecycleListener _lifecycle;
+  final _localAuth = LocalAuthentication();
+  final _backgroundTime = Stopwatch();
   bool _bridgeRegistered = false;
   bool _loading = true;
   bool _failed = false;
+  bool _foreground = true;
+  bool _locked = true;
+  bool? _deviceSupported;
+  bool _unlocking = false;
+  String? _unlockError;
 
   @override
   void initState() {
     super.initState();
     _controller = WebViewController();
     _bridge = ShellBridge(_controller, widget.url.origin);
+    final state = WidgetsBinding.instance.lifecycleState;
+    _foreground = state == null || state == AppLifecycleState.resumed;
+    _lifecycle = AppLifecycleListener(onStateChange: _onLifecycleChange);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _foreground) unawaited(_unlock());
+    });
     unawaited(_initialize());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _onLifecycleChange(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _backgroundTime.start();
+    }
+    if (state != AppLifecycleState.resumed) {
+      if (_foreground) setState(() => _foreground = false);
+      return;
+    }
+
+    final relock =
+        !_locked &&
+        _deviceSupported == true &&
+        _backgroundTime.elapsed >= _lockDelay;
+    _backgroundTime
+      ..stop()
+      ..reset();
+    setState(() {
+      _foreground = true;
+      if (relock) _locked = true;
+    });
+    if (relock || (_deviceSupported == null && _unlockError == null)) {
+      unawaited(_unlock());
+    }
+  }
+
+  Future<void> _unlock() async {
+    if (!_locked || _unlocking || !_foreground) return;
+    setState(() {
+      _unlocking = true;
+      _unlockError = null;
+    });
+    var unlocked = false;
+    String? errorMessage;
+    try {
+      final supported = _deviceSupported ??= await _localAuth
+          .isDeviceSupported();
+      if (!mounted) return;
+      if (_foreground) {
+        unlocked =
+            !supported ||
+            await _localAuth.authenticate(localizedReason: 'Unlock 3TLedger');
+      }
+    } on Exception catch (error) {
+      debugPrint('Could not unlock 3TLedger: ${error.runtimeType}');
+      errorMessage = 'Could not unlock. Try again.';
+    } finally {
+      if (mounted) {
+        setState(() {
+          _unlocking = false;
+          _unlockError = errorMessage;
+          if (unlocked && !_backgroundTime.isRunning) _locked = false;
+        });
+      }
+    }
   }
 
   Future<void> _initialize() async {
@@ -173,6 +253,10 @@ class _ShellViewState extends State<_ShellView> {
   }
 
   Future<void> _goBack() async {
+    if (_locked || !_foreground) {
+      if (!_unlocking) await SystemNavigator.pop();
+      return;
+    }
     try {
       if (await _controller.canGoBack()) {
         await _controller.goBack();
@@ -197,13 +281,17 @@ class _ShellViewState extends State<_ShellView> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            WebViewWidget(controller: _controller),
-            if (_loading && !_failed)
+            Visibility(
+              visible: _foreground && !_locked,
+              maintainState: true,
+              child: WebViewWidget(controller: _controller),
+            ),
+            if (_foreground && !_locked && _loading && !_failed)
               const Align(
                 alignment: Alignment.topCenter,
                 child: LinearProgressIndicator(),
               ),
-            if (_failed)
+            if (_foreground && !_locked && _failed)
               ColoredBox(
                 color: Theme.of(context).colorScheme.surface,
                 child: Center(
@@ -217,6 +305,24 @@ class _ShellViewState extends State<_ShellView> {
                       ),
                     ],
                   ),
+                ),
+              ),
+            if (_foreground && _locked)
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('3TLedger is locked'),
+                    if (_unlocking)
+                      const CircularProgressIndicator()
+                    else ...[
+                      if (_unlockError case final String message) Text(message),
+                      TextButton(
+                        onPressed: _unlock,
+                        child: const Text('Unlock'),
+                      ),
+                    ],
+                  ],
                 ),
               ),
           ],
