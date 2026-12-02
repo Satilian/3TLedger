@@ -17,6 +17,18 @@ Bridge v1 exposes `getCapabilities` with no parameters. The Shell adapter at
 method names, or `null` when the bridge is unavailable. Flutter accepts requests
 from the configured Shell origin using a token issued to its top-level page.
 
+## App Links and Universal Links
+
+Use URLs under `https://3tledger.root.sx/open/`, for example
+`/open/transactions`. The app opens the corresponding Shell screen after local
+unlock and sign-in. A browser redirects the link to the ordinary Shell route.
+
+Set `MOBILE_ANDROID_CERT_SHA256` and `MOBILE_IOS_TEAM_ID` in Shell's Helm config
+to publish the `.well-known` association files. Use the certificate of the
+installed Android APK and the Team ID of the iOS provisioning profile. The iOS
+profile must support Associated Domains. The native app and association files
+currently use `com.example.mobile` as the application ID.
+
 A new Flutter project.
 
 ## Getting Started

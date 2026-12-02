@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
@@ -9,7 +11,11 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import 'shell_bridge.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  AppLinks();
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -85,6 +91,7 @@ class _ShellViewState extends State<_ShellView> {
   late final WebViewController _controller;
   late final ShellBridge _bridge;
   late final AppLifecycleListener _lifecycle;
+  late final StreamSubscription<Uri> _linkSubscription;
   final _localAuth = LocalAuthentication();
   final _backgroundTime = Stopwatch();
   bool _bridgeRegistered = false;
@@ -95,6 +102,8 @@ class _ShellViewState extends State<_ShellView> {
   bool? _deviceSupported;
   bool _unlocking = false;
   String? _unlockError;
+  Uri? _pendingLink;
+  bool _openingLink = false;
 
   @override
   void initState() {
@@ -104,6 +113,11 @@ class _ShellViewState extends State<_ShellView> {
     final state = WidgetsBinding.instance.lifecycleState;
     _foreground = state == null || state == AppLifecycleState.resumed;
     _lifecycle = AppLifecycleListener(onStateChange: _onLifecycleChange);
+    _linkSubscription = AppLinks().uriLinkStream.listen(
+      _queueLink,
+      onError: (Object error) =>
+          debugPrint('Could not receive app link: ${error.runtimeType}'),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _foreground) unawaited(_unlock());
     });
@@ -113,6 +127,7 @@ class _ShellViewState extends State<_ShellView> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    unawaited(_linkSubscription.cancel());
     super.dispose();
   }
 
@@ -140,6 +155,7 @@ class _ShellViewState extends State<_ShellView> {
     if (relock || (_deviceSupported == null && _unlockError == null)) {
       unawaited(_unlock());
     }
+    unawaited(_openPendingLink());
   }
 
   Future<void> _unlock() async {
@@ -169,7 +185,60 @@ class _ShellViewState extends State<_ShellView> {
           _unlockError = errorMessage;
           if (unlocked && !_backgroundTime.isRunning) _locked = false;
         });
+        unawaited(_openPendingLink());
       }
+    }
+  }
+
+  void _queueLink(Uri uri) {
+    if (uri.scheme != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        uri.origin != widget.url.origin ||
+        !uri.path.startsWith('/open/')) {
+      return;
+    }
+    final target = uri.path.substring('/open'.length);
+    if (!RegExp(
+      r'^/(?:(?:accounts|transactions|income|expenses|transfers|categories|statistics|budget-planning|profile(?:/[a-z-]+)?|about)/?)?$',
+    ).hasMatch(target)) {
+      return;
+    }
+    _pendingLink = uri.replace(path: target);
+    unawaited(_openPendingLink());
+  }
+
+  Future<void> _openPendingLink() async {
+    final link = _pendingLink;
+    if (link == null ||
+        _openingLink ||
+        _loading ||
+        _failed ||
+        _locked ||
+        !_foreground) {
+      return;
+    }
+
+    _openingLink = true;
+    var opened = false;
+    try {
+      final result = await _controller.runJavaScriptReturningResult('''
+        (() => {
+          if (location.origin !== ${jsonEncode(widget.url.origin)} || window.__authenticated !== true) return false;
+          window.location.assign(${jsonEncode(link.toString())});
+          return true;
+        })()
+      ''');
+      opened = result == true || result == 'true';
+    } on Exception catch (error) {
+      debugPrint('Could not open Shell link: ${error.runtimeType}');
+    } finally {
+      _openingLink = false;
+    }
+    if (!mounted) return;
+    if (opened && identical(link, _pendingLink)) _pendingLink = null;
+    if (_pendingLink != null && !identical(link, _pendingLink)) {
+      unawaited(_openPendingLink());
     }
   }
 
@@ -191,6 +260,7 @@ class _ShellViewState extends State<_ShellView> {
             if (mounted) {
               setState(() => _loading = false);
               unawaited(_bridge.connect());
+              unawaited(_openPendingLink());
             }
           },
           onWebResourceError: (error) {

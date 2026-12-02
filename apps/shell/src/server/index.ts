@@ -4,6 +4,7 @@ import expressStaticGzip from 'express-static-gzip';
 import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { hasAuthenticatedSession } from './session';
+import { mobileLinks } from './mobile-links';
 import ssr from './ssr';
 import { initWebSocket } from './websocket';
 
@@ -35,6 +36,7 @@ app.use(
   },
 );
 app.use(cookieParser());
+app.use(mobileLinks);
 
 for (const [route, endpoint] of [
   ['/auth/sign-in', '/api/v1/auth/start'],
