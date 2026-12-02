@@ -1,5 +1,6 @@
 import App from './pages';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { getMobileCapabilities } from './mobile-bridge';
 
 import './index.css';
 
@@ -12,6 +13,7 @@ function bootstrap() {
 }
 
 bootstrap();
+void getMobileCapabilities();
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/pwa/sw.js', { scope: '/' }).catch((error: unknown) => {

@@ -1,0 +1,140 @@
+<mxfile host="65bd71144e">
+    <diagram id="mobile-architecture" name="Архитектура">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="860" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=none;strokeColor=#94a3b8;fontColor=#172554;strokeColor=none;align=left;fontSize=25;fontStyle=1;" value="3TLedger · Flutter, Shell и PWA" vertex="1">
+                    <mxGeometry height="55" width="1100" x="40" y="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="status" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#fff7ed;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Целевая схема. Flutter сейчас содержит стартовый экран. WebView и Bridge предстоит реализовать." vertex="1">
+                    <mxGeometry height="55" width="1120" x="40" y="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;verticalAlign=top;align=left;fontSize=17;" value="&lt;b&gt;Приложение Flutter · Android / iOS&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="315" width="790" x="40" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="webview" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#dbeafe;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;WebView&lt;/b&gt;&lt;br/&gt;Загружает Shell по HTTPS&lt;br/&gt;&lt;br/&gt;React Shell + микрофронтенды&lt;br/&gt;JS-адаптер запрашивает capabilities" vertex="1">
+                    <mxGeometry height="190" width="300" x="70" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="bridge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#ede9fe;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;Flutter Bridge&lt;/b&gt;&lt;br/&gt;Версия протокола и список методов&lt;br/&gt;&lt;br/&gt;Проверка origin, команд и параметров. Разрешения ОС перед вызовом." vertex="1">
+                    <mxGeometry height="190" width="255" x="550" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="pwa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#dcfce7;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;Установленная PWA&lt;/b&gt;&lt;br/&gt;Тот же React Shell и микрофронтенды&lt;br/&gt;&lt;br/&gt;Web API браузера, manifest&lt;br/&gt;и Service Worker" vertex="1">
+                    <mxGeometry height="190" width="310" x="460" y="537.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#e2e8f0;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;Сервер 3TLedger&lt;/b&gt;&lt;br/&gt;Shell, микрофронтенды и API" vertex="1">
+                    <mxGeometry height="105" width="300" x="50" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="os" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#ede9fe;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;API Android / iOS&lt;/b&gt;&lt;br/&gt;Биометрия, хранилище,&lt;br/&gt;уведомления и ссылки" vertex="1">
+                    <mxGeometry height="105" width="255" x="940" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="events" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#fff7ed;strokeColor=#94a3b8;fontColor=#172554;" value="&lt;b&gt;События ОС&lt;/b&gt;&lt;br/&gt;Тап по push или входящая ссылка.&lt;br/&gt;Flutter ждёт готовности Shell." vertex="1">
+                    <mxGeometry height="105" width="310" x="852.5" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpc" edge="1" parent="1" source="webview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;startArrow=block;" target="bridge" value="Команды / события">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="native" edge="1" parent="1" source="bridge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;" target="os" value="Вызовы API ОС">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="app-http" edge="1" parent="1" source="webview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;" target="api" value="HTTPS">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="220" y="530"/>
+                            <mxPoint x="220" y="530"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pwa-http" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;exitX=0;exitY=0.61;entryX=1;entryY=0.7;exitDx=0;exitDy=0;exitPerimeter=0;" value="HTTPS">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="460.0000000000001" y="632" as="sourcePoint"/>
+                        <mxPoint x="350" y="632.1" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="incoming" edge="1" parent="1" source="events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;" target="os" value="Переход к экрану">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1067.5" y="540"/>
+                            <mxPoint x="1067.5" y="540"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="os-events" edge="1" parent="1" source="os" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#475569;endArrow=block;exitX=0.281;exitY=1.01;dashed=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="bridge" value="События ОС">
+                    <mxGeometry relative="1" x="-0.0302" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1011.7" y="460"/>
+                            <mxPoint x="612.5" y="460"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="auth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Shell использует общие API и авторизацию. Нативные секреты хранятся в Keychain / Android Keystore и не передаются через JS Bridge." vertex="1">
+                    <mxGeometry height="55" width="1120" x="40" y="790" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="mobile-capabilities" name="Возможности и PWA">
+        <mxGraphModel dx="2622" dy="1205" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="860" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=none;strokeColor=#94a3b8;fontColor=#172554;strokeColor=none;align=left;fontSize=25;fontStyle=1;" value="Возможности Flutter-приложения и PWA" vertex="1">
+                    <mxGeometry height="55" width="1100" x="40" y="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="status" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#fff7ed;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Предлагаемый объём. Колонка PWA описывает возможности браузера, часть которых потребует реализации в Shell." vertex="1">
+                    <mxGeometry height="55" width="1120" x="40" y="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0c0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#dbeafe;strokeColor=#94a3b8;fontColor=#172554;align=left;fontStyle=1;" value="&lt;b&gt;Сценарий&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="56" width="205" x="40" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#dbeafe;strokeColor=#94a3b8;fontColor=#172554;align=left;fontStyle=1;" value="Flutter через Bridge" vertex="1">
+                    <mxGeometry height="56" width="430" x="265" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#dbeafe;strokeColor=#94a3b8;fontColor=#172554;align=left;fontStyle=1;" value="Shell в PWA" vertex="1">
+                    <mxGeometry height="56" width="445" x="715" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1c0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="&lt;b&gt;Локальная блокировка&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="98" width="205" x="40" y="268" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f5f3ff;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Разблокировать приложение после возврата из фона через Face ID, Touch ID или Android BiometricPrompt." vertex="1">
+                    <mxGeometry height="98" width="430" x="265" y="268" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="WebAuthn / passkeys возможны для входа. Web API не даёт прямого доступа к системной биометрической блокировке приложения." vertex="1">
+                    <mxGeometry height="98" width="445" x="715" y="268" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2c0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="&lt;b&gt;Защита ключей&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="98" width="205" x="40" y="376" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f5f3ff;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Хранить ключи и локальные секреты в Keychain / Android Keystore. Bridge возвращает результат операции." vertex="1">
+                    <mxGeometry height="98" width="430" x="265" y="376" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Хранилища и криптографические операции ограничены Web API браузера." vertex="1">
+                    <mxGeometry height="98" width="445" x="715" y="376" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3c0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="&lt;b&gt;Уведомления и переходы&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="98" width="205" x="40" y="484" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f5f3ff;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Получать push через APNs / FCM. По нажатию или Universal Link / App Link открывать нужный экран Shell." vertex="1">
+                    <mxGeometry height="98" width="430" x="265" y="484" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Web Push и переход по нажатию возможны при поддержке браузера. На iOS требуется установка на экран «Домой»." vertex="1">
+                    <mxGeometry height="98" width="445" x="715" y="484" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4c0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="&lt;b&gt;Чеки и экспорт&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="98" width="205" x="40" y="592" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f5f3ff;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Захватывать чек, выбирать файл и отправлять экспорт через системное меню. Нативный сканер чека можно добавить отдельно." vertex="1">
+                    <mxGeometry height="98" width="430" x="265" y="592" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="Выбор файлов, камера и отправка через Web Share возможны в поддерживаемых браузерах." vertex="1">
+                    <mxGeometry height="98" width="445" x="715" y="592" as="geometry"/>
+                </mxCell>
+                <mxCell id="footer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;spacing=10;fontSize=15;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#172554;align=left;" value="&lt;b&gt;Общее для обеих платформ&lt;/b&gt;&lt;br/&gt;Экраны и бизнес-логика остаются в Shell и микрофронтендах. Нативные действия показываются после проверки capabilities. Офлайн-режим зависит от отдельно реализованных сценариев кэширования и синхронизации." vertex="1">
+                    <mxGeometry height="70" width="1120" x="40" y="715" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

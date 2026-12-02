@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'shell_bridge.dart';
+
 void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
@@ -78,6 +80,8 @@ class _ShellView extends StatefulWidget {
 
 class _ShellViewState extends State<_ShellView> {
   late final WebViewController _controller;
+  late final ShellBridge _bridge;
+  bool _bridgeRegistered = false;
   bool _loading = true;
   bool _failed = false;
 
@@ -85,20 +89,29 @@ class _ShellViewState extends State<_ShellView> {
   void initState() {
     super.initState();
     _controller = WebViewController();
+    _bridge = ShellBridge(_controller, widget.url.origin);
     unawaited(_initialize());
   }
 
   Future<void> _initialize() async {
     try {
       await _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+      if (!_bridgeRegistered) {
+        await _bridge.register();
+        _bridgeRegistered = true;
+      }
       await _controller.setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: _navigate,
           onPageStarted: (_) {
+            _bridge.reset();
             if (mounted) setState(() => _loading = true);
           },
           onPageFinished: (_) {
-            if (mounted) setState(() => _loading = false);
+            if (mounted) {
+              setState(() => _loading = false);
+              unawaited(_bridge.connect());
+            }
           },
           onWebResourceError: (error) {
             if (error.isForMainFrame == true) _showLoadError();

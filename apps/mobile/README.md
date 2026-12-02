@@ -10,6 +10,13 @@ Use the deployed Shell URL and the Keycloak origin for the same environment. Omi
 `AUTH_ORIGIN` if Keycloak uses the Shell origin. The WebView uses the existing
 Shell sign-in and sign-out flows and retains its website data across launches.
 
+## Shell bridge
+
+Bridge v1 exposes `getCapabilities` with no parameters. The Shell adapter at
+`apps/shell/src/mobile-bridge.ts` returns the protocol version and supported
+method names, or `null` when the bridge is unavailable. Flutter accepts requests
+from the configured Shell origin using a token issued to its top-level page.
+
 A new Flutter project.
 
 ## Getting Started
