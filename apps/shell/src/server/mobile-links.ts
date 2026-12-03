@@ -1,6 +1,7 @@
 import { Router } from 'express';
 
-const appId = 'com.example.mobile';
+const androidAppId = 'sx.root.threetledger';
+const iosBundleId = 'com.example.mobile';
 const androidFingerprint = process.env.MOBILE_ANDROID_CERT_SHA256?.trim();
 const appleTeamId = process.env.MOBILE_IOS_TEAM_ID?.trim();
 const mobileRoute =
@@ -18,7 +19,7 @@ mobileLinks.get('/.well-known/assetlinks.json', (_req, res) => {
       relation: ['delegate_permission/common.handle_all_urls'],
       target: {
         namespace: 'android_app',
-        package_name: appId,
+        package_name: androidAppId,
         sha256_cert_fingerprints: [androidFingerprint.toUpperCase()],
       },
     },
@@ -30,7 +31,7 @@ mobileLinks.get('/.well-known/apple-app-site-association', (_req, res) => {
     res.sendStatus(404);
     return;
   }
-  res.json({ applinks: { details: [{ appIDs: [`${appleTeamId}.${appId}`], components: [{ '/': '/open/*' }] }] } });
+  res.json({ applinks: { details: [{ appIDs: [`${appleTeamId}.${iosBundleId}`], components: [{ '/': '/open/*' }] }] } });
 });
 
 mobileLinks.get(mobileRoute, (req, res) => {

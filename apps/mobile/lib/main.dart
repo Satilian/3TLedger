@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:app_links/app_links.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
@@ -92,6 +94,9 @@ class _ShellViewState extends State<_ShellView> {
   late final ShellBridge _bridge;
   late final AppLifecycleListener _lifecycle;
   late final StreamSubscription<Uri> _linkSubscription;
+  StreamSubscription<RemoteMessage>? _pushSubscription;
+  Future<FirebaseMessaging?>? _pushMessaging;
+  bool _pushPermissionRequested = false;
   final _localAuth = LocalAuthentication();
   final _backgroundTime = Stopwatch();
   bool _bridgeRegistered = false;
@@ -118,6 +123,9 @@ class _ShellViewState extends State<_ShellView> {
       onError: (Object error) =>
           debugPrint('Could not receive app link: ${error.runtimeType}'),
     );
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      _pushMessaging = _initializePush();
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _foreground) unawaited(_unlock());
     });
@@ -128,6 +136,7 @@ class _ShellViewState extends State<_ShellView> {
   void dispose() {
     _lifecycle.dispose();
     unawaited(_linkSubscription.cancel());
+    unawaited(_pushSubscription?.cancel());
     super.dispose();
   }
 
@@ -156,6 +165,7 @@ class _ShellViewState extends State<_ShellView> {
       unawaited(_unlock());
     }
     unawaited(_openPendingLink());
+    unawaited(_requestPushPermission());
   }
 
   Future<void> _unlock() async {
@@ -186,7 +196,61 @@ class _ShellViewState extends State<_ShellView> {
           if (unlocked && !_backgroundTime.isRunning) _locked = false;
         });
         unawaited(_openPendingLink());
+        unawaited(_requestPushPermission());
       }
+    }
+  }
+
+  Future<FirebaseMessaging?> _initializePush() async {
+    try {
+      await Firebase.initializeApp();
+      if (!mounted) return null;
+      _pushSubscription = FirebaseMessaging.onMessageOpenedApp.listen(
+        _handlePush,
+        onError: (Object error) =>
+            debugPrint('Could not receive FCM tap: ${error.runtimeType}'),
+      );
+      final messaging = FirebaseMessaging.instance;
+      final initialMessage = await messaging.getInitialMessage();
+      if (mounted && initialMessage != null) _handlePush(initialMessage);
+      return messaging;
+    } on Exception catch (error) {
+      debugPrint('Could not initialize FCM: ${error.runtimeType}');
+      return null;
+    }
+  }
+
+  void _handlePush(RemoteMessage message) {
+    final Object? value = message.data['url'];
+    final uri = value is String ? Uri.tryParse(value) : null;
+    if (uri != null) _queueLink(uri);
+  }
+
+  Future<void> _requestPushPermission() async {
+    if (_pushMessaging == null ||
+        _pushPermissionRequested ||
+        _locked ||
+        !_foreground) {
+      return;
+    }
+    _pushPermissionRequested = true;
+    try {
+      final messaging = await _pushMessaging;
+      if (messaging == null || !mounted) return;
+      if (_locked || !_foreground) {
+        _pushPermissionRequested = false;
+        return;
+      }
+      final settings = await messaging.requestPermission();
+      if (settings.authorizationStatus == AuthorizationStatus.authorized &&
+          const bool.fromEnvironment('FCM_LOG_TEST_TOKEN')) {
+        // Firebase Console test messages target the FCM registration token.
+        // ignore: deprecated_member_use
+        final token = await messaging.getToken();
+        if (token != null) debugPrint('FCM test token: $token');
+      }
+    } on Exception catch (error) {
+      debugPrint('Could not enable FCM notifications: ${error.runtimeType}');
     }
   }
 

@@ -1,4 +1,4 @@
-package com.example.mobile
+package sx.root.threetledger
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

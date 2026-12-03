@@ -26,8 +26,8 @@ unlock and sign-in. A browser redirects the link to the ordinary Shell route.
 Set `MOBILE_ANDROID_CERT_SHA256` and `MOBILE_IOS_TEAM_ID` in Shell's Helm config
 to publish the `.well-known` association files. Use the certificate of the
 installed Android APK and the Team ID of the iOS provisioning profile. The iOS
-profile must support Associated Domains. The native app and association files
-currently use `com.example.mobile` as the application ID.
+profile must support Associated Domains. The Android application ID is
+`sx.root.threetledger` and the iOS bundle ID is `com.example.mobile`.
 
 A new Flutter project.
 

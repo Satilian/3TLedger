@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1017419508168",
+    "project_id": "t-ledger",
+    "storage_bucket": "t-ledger.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1017419508168:android:786b367a117c229dd5b8fd",
+        "android_client_info": {
+          "package_name": "sx.root.threetledger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLXU8pVVzA9cRVo3Nr8M8lURaIapMe89A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
