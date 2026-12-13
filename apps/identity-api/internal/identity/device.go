@@ -114,10 +114,15 @@ func (s *Service) rotateDevice(ctx context.Context, c Credentials, secret string
 		if err != nil {
 			return "", c, err
 		}
-		if _, err = tx.Exec(ctx, `DELETE FROM sessions WHERE token_hash=$1`, previous); err != nil {
+		// Keep the public session ID stable. A concurrent revocation waiting
+		// on this row must also apply to the rotated credential.
+		if _, err = tx.Exec(ctx, `DELETE FROM login_transactions WHERE session_hash=$1`, previous); err != nil {
 			return "", c, err
 		}
-		if _, err = tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf_hash,expires_at) VALUES($1,$2,$3,now()+interval '12 hours')`, hash(c.Token), user, hash(c.CSRF)); err != nil {
+		if _, err = tx.Exec(ctx, `DELETE FROM trusted_devices WHERE session_hash=$1`, previous); err != nil {
+			return "", c, err
+		}
+		if _, err = tx.Exec(ctx, `UPDATE sessions SET token_hash=$1,csrf_hash=$2,created_at=now(),expires_at=$3 WHERE token_hash=$4`, hash(c.Token), hash(c.CSRF), time.Now().Add(sessionTTL), previous); err != nil {
 			return "", c, err
 		}
 	}

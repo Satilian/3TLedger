@@ -130,7 +130,7 @@ func (s *Service) Start(ctx context.Context, credentials Credentials, register b
 	return s.oauth.AuthCodeURL(state, options...), nil
 }
 
-func (s *Service) Callback(ctx context.Context, credentials Credentials, state, code string) (Credentials, error) {
+func (s *Service) Callback(ctx context.Context, credentials Credentials, state, code, clientLabel string) (Credentials, error) {
 	if credentials.Token == "" || state == "" || code == "" || len(state) > 256 || len(code) > 4096 {
 		return Credentials{}, ErrInvalidLogin
 	}
@@ -202,7 +202,7 @@ func (s *Service) Callback(ctx context.Context, credentials Credentials, state, 
 	if err != nil {
 		return Credentials{}, fmt.Errorf("save user: %w", err)
 	}
-	_, err = tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf_hash,expires_at) VALUES($1,$2,$3,$4)`, hash(rotated.Token), userID, hash(rotated.CSRF), time.Now().Add(sessionTTL))
+	_, err = tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf_hash,expires_at,platform) VALUES($1,$2,$3,$4,$5)`, hash(rotated.Token), userID, hash(rotated.CSRF), time.Now().Add(sessionTTL), clientLabel)
 	if err != nil {
 		return Credentials{}, fmt.Errorf("save authenticated session: %w", err)
 	}

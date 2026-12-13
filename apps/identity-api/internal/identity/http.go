@@ -14,6 +14,8 @@ const sessionCookie = "__Host-ledger-session"
 const csrfCookie = "__Host-ledger-csrf"
 
 func (s *Service) Register(mux *http.ServeMux) {
+	mux.HandleFunc("GET /api/v1/session/devices", s.devicesHTTP)
+	mux.HandleFunc("POST /api/v1/session/devices/{target}/revoke", s.revokeHTTP)
 	mux.HandleFunc("GET /api/v1/session", s.sessionHTTP)
 	mux.HandleFunc("GET /api/v1/session/csrf", s.bootstrapHTTP)
 	mux.HandleFunc("GET /api/v1/auth/start", s.startHTTP)
@@ -81,7 +83,7 @@ func (s *Service) callbackHTTP(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, ErrInvalidLogin)
 		return
 	}
-	result, err := s.Callback(r.Context(), readCredentials(r), r.URL.Query().Get("state"), r.URL.Query().Get("code"))
+	result, err := s.Callback(r.Context(), readCredentials(r), r.URL.Query().Get("state"), r.URL.Query().Get("code"), clientPlatform(r.UserAgent()))
 	if err != nil {
 		s.fail(w, r, err)
 		return
