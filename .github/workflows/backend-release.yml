@@ -98,6 +98,7 @@ jobs:
           BACKEND_API_HOST: ${{ vars.BACKEND_API_HOST }}
           APP_HOST: ${{ vars.APP_HOST }}
           IDENTITY_ENV_SECRET: ${{ vars.IDENTITY_ENV_SECRET }}
+          LEDGER_ENV_SECRET: ${{ vars.LEDGER_ENV_SECRET }}
           PROFILE_ENV_SECRET: ${{ vars.PROFILE_ENV_SECRET }}
           KAFKA_ENV_SECRET: ${{ vars.KAFKA_ENV_SECRET }}
         run: |
@@ -119,17 +120,21 @@ jobs:
           fi
 
           case "$APP" in
-            profile-api)
-              if [[ ! "$PROFILE_ENV_SECRET" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then
-                echo "::error::Set PROFILE_ENV_SECRET to the Kubernetes Secret name for profile-api."
+            profile-api|ledger-api)
+              db_secret="$PROFILE_ENV_SECRET"
+              if [[ "$APP" == ledger-api ]]; then db_secret="$LEDGER_ENV_SECRET"; fi
+              if [[ ! "$db_secret" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then
+                echo "::error::Set PROFILE_ENV_SECRET or LEDGER_ENV_SECRET for $APP."
                 exit 1
               fi
               if [[ ! "$APP_HOST" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then
                 echo "::error::Set APP_HOST to the production DNS hostname."
                 exit 1
               fi
-              app_args+=(--set-string "existingSecret=$PROFILE_ENV_SECRET" --set-string "publicBaseURL=https://$APP_HOST")
+              app_args+=(--set-string "existingSecret=$db_secret" --set-string "publicBaseURL=https://$APP_HOST")
               ;;
+          esac
+          case "$APP" in
             ledger-api|budgets-api|analytics-api|notifications-api)
               if [[ -n "$KAFKA_ENV_SECRET" ]]; then
                 if [[ ! "$KAFKA_ENV_SECRET" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then

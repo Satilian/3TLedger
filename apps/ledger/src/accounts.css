@@ -1,0 +1,175 @@
+.ledger-accounts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  color: #111827;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ledger-accounts :is(h1, h2, h3, dl, dd) {
+  margin: 0;
+}
+.ledger-accounts :is(h1, h2, h3) {
+  font-family: var(--shell-heading-font, Georgia, serif);
+}
+.ledger-accounts h1 {
+  font-size: 28px;
+}
+.ledger-accounts h3 {
+  margin-top: 16px;
+  font-size: 19px;
+}
+.ledger-accounts :is(header, footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+.ledger-accounts :is(small, dt) {
+  font-size: 13px;
+  color: #596579;
+}
+.ledger-accounts :is(button, input, select) {
+  font: inherit;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: inherit;
+  background: white;
+}
+.ledger-accounts button {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ledger-accounts button:hover {
+  background: #eef2ff;
+}
+.ledger-accounts button.primary {
+  background: #4f46e5;
+  color: white;
+  border-color: transparent;
+  padding-inline: 16px;
+}
+.ledger-accounts button.primary:hover {
+  background: #4338ca;
+}
+.ledger-accounts button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.ledger-accounts :is(dl, .cards) {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ledger-accounts :is(article, dl > div, .ledger-dialog) {
+  background: white;
+  border: 1px solid #e4e7ef;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 6px #11182704;
+}
+.ledger-accounts dl > div:first-child {
+  background: #111827;
+  color: white;
+}
+.ledger-accounts dl > div:first-child dt {
+  color: #c7d2fe;
+}
+.ledger-accounts dl > div:nth-child(2) dd {
+  color: #047857;
+}
+.ledger-accounts :is(.debt, [role="alert"], dl > div:last-child dd) {
+  color: #be123c;
+}
+.ledger-accounts :is(dd, article strong) {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(18px, 2.1cqw, 24px);
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+.ledger-accounts article {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.ledger-accounts article strong {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.ledger-accounts .kind {
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ledger-accounts .credit {
+  background: #fff1f2;
+  color: #be123c;
+}
+.ledger-accounts :is(.cash, .savings) {
+  color: #047857;
+  background: #ecfdf5;
+}
+.ledger-accounts article footer {
+  margin-top: 16px;
+  border-top: 1px solid #eef0f5;
+  padding-top: 10px;
+  width: 100%;
+  gap: 2px;
+}
+.ledger-accounts article button {
+  font-size: 12px;
+  border: 0;
+  color: #4338ca;
+  padding: 9px 4px;
+}
+.ledger-accounts .ledger-dialog {
+  width: min(420px, 90vw);
+  box-sizing: border-box;
+  color: inherit;
+  margin: auto;
+}
+.ledger-dialog::backdrop {
+  background: #11182770;
+}
+.ledger-dialog form,
+.ledger-dialog label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ledger-dialog form {
+  gap: 16px;
+}
+.ledger-dialog :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+@container (max-width:900px) {
+  .ledger-accounts .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:620px) {
+  .ledger-accounts :is(dl, .cards) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ledger-accounts dl > div {
+    padding: 14px;
+  }
+  .ledger-accounts dd {
+    margin-top: 0;
+  }
+}

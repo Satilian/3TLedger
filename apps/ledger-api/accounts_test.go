@@ -1,0 +1,131 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/stdlib"
+	"github.com/pressly/goose/v3"
+	"github.com/satilian/3tledger/apps/ledger-api/migrations"
+)
+
+func TestOpening(t *testing.T) {
+	for _, c := range []struct {
+		code, amount string
+		valid        bool
+	}{
+		{"USD", "0", true}, {"RUB", "-9999999999999999.99", true}, {"USD", "10000000000000000", false}, {"USD", "0.001", false}, {"JPY", "1.1", false}, {"KWD", "1.001", true}, {"XYZ", "1", false}, {"USD", "1e5", false}, {"EUR", "NaN", false},
+	} {
+		if (opening{c.amount, "2024-02-29"}).valid(c.code) != c.valid {
+			t.Errorf("%+v", c)
+		}
+	}
+	if (opening{"1", "2025-02-29"}).valid("USD") {
+		t.Error("invalid date")
+	}
+}
+
+func TestAccounts(t *testing.T) {
+	url := os.Getenv("LEDGER_TEST_DATABASE_URL")
+	if url == "" {
+		t.Skip("set LEDGER_TEST_DATABASE_URL for PostgreSQL integration")
+	}
+	ctx := context.Background()
+	check := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	cfg, err := pgxpool.ParseConfig(url)
+	check(err)
+	schema := fmt.Sprintf("ledger_test_%d", time.Now().UnixNano())
+	cfg.ConnConfig.RuntimeParams["search_path"] = schema
+	db, err := pgxpool.NewWithConfig(ctx, cfg)
+	check(err)
+	defer db.Close()
+	exec := func(query string) { t.Helper(); _, err := db.Exec(ctx, query); check(err) }
+	exec("CREATE SCHEMA " + schema)
+	defer exec("DROP SCHEMA " + schema + " CASCADE")
+	sqlDB := stdlib.OpenDBFromPool(db)
+	defer sqlDB.Close()
+	goose.SetBaseFS(migrations.Files)
+	check(goose.SetDialect("postgres"))
+	check(goose.Up(sqlDB, "."))
+	identity := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		cookie, _ := r.Cookie("__Host-ledger-session")
+		fmt.Fprintf(w, `{"user":{"id":"%s"},"csrfToken":"token"}`, cookie.Value)
+	}))
+	defer identity.Close()
+	mux := http.NewServeMux()
+	api := ledgerAPI{db, identity.Client(), identity.URL, "https://example.org"}
+	api.register(mux)
+	user := "00000000-0000-0000-0000-000000000001"
+	token := "token"
+	request := func(method, path, body string, status int) string {
+		t.Helper()
+		r := httptest.NewRequest(method, "/api/v1/accounts"+path, strings.NewReader(body))
+		r.Header.Set("Origin", api.publicOrigin)
+		r.Header.Set("X-CSRF-Token", token)
+		r.AddCookie(&http.Cookie{Name: "__Host-ledger-session", Value: user})
+		r.AddCookie(&http.Cookie{Name: "__Host-ledger-csrf", Value: "csrf"})
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, r)
+		if w.Code != status {
+			t.Fatalf("%s %s: got %d want %d %s", method, path, w.Code, status, w.Body.String())
+		}
+		return w.Body.String()
+	}
+	body := `{"name":"Card","type":"checking","currency":"RUB","openingBalance":{"amount":"-12500.50","date":"2026-01-01"}}`
+	token = ""
+	request("POST", "", body, 403)
+	token = "token"
+	exec("ALTER TABLE operations ADD CONSTRAINT force_failure CHECK (amount=0)")
+	request("POST", "", body, 503)
+	exec("ALTER TABLE operations DROP CONSTRAINT force_failure")
+	var count int
+	check(db.QueryRow(ctx, "SELECT count(*) FROM accounts").Scan(&count))
+	if count != 0 {
+		t.Fatal("partial create")
+	}
+	var a account
+	check(json.Unmarshal([]byte(request("POST", "", body, 201)), &a))
+	if a.Balance != "-12500.5" {
+		t.Fatal(a)
+	}
+	path := "/" + a.ID
+	_, err = db.Exec(ctx, "INSERT INTO operations(account_id,type,amount,operation_date) VALUES($1,'opening_balance',0,current_date)", a.ID)
+	if err == nil {
+		t.Fatal("duplicate opening")
+	}
+	request("PATCH", path, `{"currency":"USD"}`, 400)
+	request("PATCH", path, `{"name":"Wallet"}`, 200)
+	request("PUT", path+"/opening-balance", `{"amount":"0","date":"2026-01-02"}`, 200)
+	check(db.QueryRow(ctx, `SELECT count(*) FROM account_events WHERE previous_state->>'balance'='-12500.5' AND new_state->>'balance'='0'`).Scan(&count))
+	if count != 1 {
+		t.Fatal("missing audit")
+	}
+	request("POST", path+"/archive", "", 200)
+	if strings.Contains(request("GET", path, "", 200), `"archivedAt":null`) {
+		t.Fatal("not archived")
+	}
+	request("POST", path+"/restore", "", 200)
+	if !strings.Contains(request("GET", "", "", 200), `"archivedAt":null`) {
+		t.Fatal("not restored")
+	}
+	user = "00000000-0000-0000-0000-000000000002"
+	request("GET", path, "", 404)
+	request("POST", path+"/archive", "", 404)
+	if !strings.Contains(request("GET", "", "", 200), `"accounts":[]`) {
+		t.Fatal("account leak")
+	}
+	check(goose.Down(sqlDB, "."))
+}

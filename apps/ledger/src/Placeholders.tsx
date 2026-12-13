@@ -1,9 +1,5 @@
 import { createElement } from "react";
 
-export function Accounts() {
-  return createElement("p", null, "Accounts are coming soon.");
-}
-
 export function Transactions() {
   return createElement("p", null, "Transactions are coming soon.");
 }

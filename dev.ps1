@@ -68,6 +68,11 @@ for ($i = 0; $i -lt $apps.Count; $i++) {
     $settings[$app] = $variables
 }
 
+# Keep the reserved service ports stable when the ledger database is not configured.
+if (!$settings["ledger-api"].ContainsKey("DATABASE_URL") -and !$env:DATABASE_URL) {
+    $apps = @($apps | Where-Object { $_ -ne "ledger-api" })
+}
+
 $gateway = $settings['api-gateway']
 for ($i = 1; $i -lt $apps.Count; $i++) {
     $app = $apps[$i]

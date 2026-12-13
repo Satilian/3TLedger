@@ -5,10 +5,15 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
+
+	"github.com/satilian/3tledger/apps/ledger-api/internal/platform"
+	"github.com/satilian/3tledger/apps/ledger-api/migrations"
 )
 
 func main() {
@@ -29,7 +34,50 @@ func run(ctx context.Context) error {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health/live", health)
-	mux.HandleFunc("GET /health/ready", health)
+	databaseURL := os.Getenv("DATABASE_URL")
+	if databaseURL == "" {
+		return errors.New("DATABASE_URL is required")
+	}
+	identityOrigin, err := origin("IDENTITY_URL", false)
+	if err != nil {
+		return err
+	}
+	publicOrigin, err := origin("PUBLIC_BASE_URL", true)
+	if err != nil {
+		return err
+	}
+
+	startup, cancel := context.WithTimeout(ctx, 10*time.Second)
+	db, err := platform.OpenDatabase(startup, databaseURL)
+	cancel()
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	client := &http.Client{
+		Timeout:       5 * time.Second,
+		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	defer client.CloseIdleConnections()
+
+	api := ledgerAPI{db: db, client: client, sessionURL: identityOrigin + "/api/v1/session", publicOrigin: publicOrigin}
+	api.register(mux)
+	mux.HandleFunc("GET /health/ready", func(w http.ResponseWriter, r *http.Request) {
+		probe, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+		defer cancel()
+		var schemaReady bool
+		if err := db.QueryRow(probe, migrations.SchemaReadyQuery).Scan(&schemaReady); err != nil {
+			slog.Warn("ledger readiness database query failed")
+			http.Error(w, "ledger database query failed", http.StatusServiceUnavailable)
+			return
+		}
+		if !schemaReady {
+			slog.Warn("ledger readiness schema missing")
+			http.Error(w, "ledger schema missing", http.StatusServiceUnavailable)
+			return
+		}
+		health(w, r)
+	})
 
 	server := &http.Server{
 		Addr:              address,
@@ -61,4 +109,15 @@ func run(ctx context.Context) error {
 
 func health(w http.ResponseWriter, _ *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func origin(key string, httpsOnly bool) (string, error) {
+	raw := os.Getenv(key)
+	u, err := url.Parse(raw)
+	if err != nil || (u.Scheme != "https" && (httpsOnly || u.Scheme != "http")) ||
+		u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery ||
+		strings.Contains(raw, "#") || (u.Path != "" && u.Path != "/") {
+		return "", errors.New(key + " must be a valid origin")
+	}
+	return strings.TrimRight(raw, "/"), nil
 }

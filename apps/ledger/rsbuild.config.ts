@@ -39,7 +39,7 @@ export default defineConfig(({ env }: ConfigParams) => {
       pluginMF({
         ...mfTypes,
         expose: {
-          Accounts: "./src/Placeholders.tsx",
+          Accounts: "./src/Accounts.tsx",
           Transactions: "./src/Placeholders.tsx",
           Income: "./src/Placeholders.tsx",
           Expenses: "./src/Placeholders.tsx",

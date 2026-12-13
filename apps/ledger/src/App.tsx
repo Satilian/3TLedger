@@ -1,11 +1,10 @@
+import { Accounts } from "./Accounts";
 import "./App.css";
 
-const App = () => {
+export default function App() {
   return (
-    <div className="content">
-      <h1>Ledger</h1>
-    </div>
+    <main className="ledger-preview">
+      <Accounts />
+    </main>
   );
-};
-
-export default App;
+}
