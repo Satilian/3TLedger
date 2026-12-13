@@ -1,3 +1,5 @@
+import { Security } from './Security';
+
 function PersonalDetails() {
   return (
     <section>
@@ -11,7 +13,9 @@ function Settings() {
   return (
     <section>
       <h2>Settings</h2>
-      <p>Account settings are coming soon.</p>
+      <p>
+        Manage <a href="/profile/privacy">security and signed-in devices</a>.
+      </p>
     </section>
   );
 }
@@ -21,15 +25,6 @@ function Notifications() {
     <section>
       <h2>Notifications</h2>
       <p>Notification preferences are coming soon.</p>
-    </section>
-  );
-}
-
-function Privacy() {
-  return (
-    <section>
-      <h2>Privacy & security</h2>
-      <p>Privacy and security settings are coming soon.</p>
     </section>
   );
 }
@@ -57,7 +52,7 @@ const sections = {
   settings: Settings,
   notifications: Notifications,
   billing: Billing,
-  privacy: Privacy,
+  privacy: Security,
   'help-support': HelpSupport,
 };
 
