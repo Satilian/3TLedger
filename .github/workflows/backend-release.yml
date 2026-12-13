@@ -114,7 +114,8 @@ jobs:
               echo "::error::Set IDENTITY_ENV_SECRET to the Kubernetes Secret name containing DATABASE_URL."
               exit 1
             fi
-            app_args=(--set-string "existingSecret=$IDENTITY_ENV_SECRET")
+            # Patch this release client-side because kubectl-set owns the live image field.
+            app_args=(--server-side=false --set-string "existingSecret=$IDENTITY_ENV_SECRET")
           fi
 
           case "$APP" in
