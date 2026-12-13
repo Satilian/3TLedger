@@ -109,9 +109,9 @@ jobs:
             fi
             app_args=(--set ingress.enabled=true --set-string "ingress.host=$BACKEND_API_HOST")
           fi
-          if [[ "$APP" == identity-api && -n "$IDENTITY_ENV_SECRET" ]]; then
+          if [[ "$APP" == identity-api ]]; then
             if [[ ! "$IDENTITY_ENV_SECRET" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then
-              echo "::error::IDENTITY_ENV_SECRET must be a Kubernetes Secret name."
+              echo "::error::Set IDENTITY_ENV_SECRET to the Kubernetes Secret name containing DATABASE_URL."
               exit 1
             fi
             app_args=(--set-string "existingSecret=$IDENTITY_ENV_SECRET")
