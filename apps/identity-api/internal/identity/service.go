@@ -220,6 +220,13 @@ func (s *Service) Callback(ctx context.Context, credentials Credentials, state, 
 	if err := tx.Commit(ctx); err != nil {
 		return Credentials{}, fmt.Errorf("commit session: %w", err)
 	}
+	// Discard expired enrollment offers and device grants in small batches.
+	// Cleanup must never roll back a successful login.
+	if _, err := s.db.Exec(ctx, `DELETE FROM trusted_devices WHERE session_hash IN (
+ SELECT session_hash FROM trusted_devices WHERE expires_at<=now()
+ ORDER BY expires_at LIMIT 100 FOR UPDATE SKIP LOCKED)`); err != nil {
+		slog.Warn("device cleanup failed")
+	}
 	return rotated, nil
 }
 
