@@ -206,6 +206,17 @@ func (s *Service) Callback(ctx context.Context, credentials Credentials, state, 
 	if err != nil {
 		return Credentials{}, fmt.Errorf("save authenticated session: %w", err)
 	}
+	// Only a fresh OIDC callback may enroll a device. Logout cascades.
+	if tokens.RefreshToken != "" {
+		sealed, err := sealRefresh(rotated.Token, userID, tokens.RefreshToken)
+		if err != nil {
+			return Credentials{}, err
+		}
+		_, err = tx.Exec(ctx, `INSERT INTO trusted_devices(session_hash,sealed_refresh,expires_at) VALUES($1,$2,now()+interval '5 minutes')`, hash(rotated.Token), sealed)
+		if err != nil {
+			return Credentials{}, err
+		}
+	}
 	if err := tx.Commit(ctx); err != nil {
 		return Credentials{}, fmt.Errorf("commit session: %w", err)
 	}
