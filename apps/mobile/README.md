@@ -44,3 +44,27 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Trusted Android sign-in
+
+Deploy the identity-api database migration 00002 before starting the updated
+identity-api. Existing WebView sessions do not have a refresh grant. Sign out
+and sign in through Keycloak to get the five-minute enrollment offer. Android
+11+ requires a strong biometric enrolled in system settings. Other devices use
+the existing local lock. No refresh token goes to Flutter or JavaScript.
+
+- Accept the offer and authenticate. Force-stop the app and reopen it. One
+  system prompt should restore the account without showing the login form.
+- Repeat after the 12-hour web session has expired. Keep the expired session
+  row while its trusted_devices row is valid. Deleting it revokes trust.
+- Cancel the prompt. The application must stay locked. The password fallback
+  forgets the local device key and clears WebView cookies including SSO.
+- Test with the network offline and retry when connectivity returns. A lost
+  response after rotation can require a new login. Sign out to revoke the
+  current device on the server. Revoke the Keycloak session and verify that
+  the next restore returns to sign-in.
+- Check that the ingress forwards Origin, Cookie, X-CSRF-Token, X-Device-Secret
+  and all Set-Cookie headers for /api/v1/session/device/*. Never log their values.
+
+Device trust expires after 90 days at the latest. Keycloak enforces its own
+idle and maximum lifetimes. No background refresh is performed.

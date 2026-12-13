@@ -90,13 +90,53 @@ class _ShellView extends StatefulWidget {
 class _ShellViewState extends State<_ShellView> {
   static const _lockDelay = Duration(seconds: 30);
 
-  late final WebViewController _controller;
-  late final ShellBridge _bridge;
+  late WebViewController _controller;
+  late ShellBridge _bridge;
   late final AppLifecycleListener _lifecycle;
   late final StreamSubscription<Uri> _linkSubscription;
   StreamSubscription<RemoteMessage>? _pushSubscription;
   Future<FirebaseMessaging?>? _pushMessaging;
   bool _pushPermissionRequested = false;
+  static const _devices = MethodChannel('ledger/device');
+  bool _started = false;
+  bool _offering = false;
+  bool _manualLogin = false;
+
+  Future<String> _device(String method) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return 'none';
+    return await _devices.invokeMethod<String>(method, widget.url.origin) ??
+        'none';
+  }
+
+  Future<void> _offerDevice(String url) async {
+    if (_offering ||
+        _locked ||
+        !_foreground ||
+        !url.startsWith('${widget.url.origin}/') ||
+        defaultTargetPlatform != TargetPlatform.android) {
+      return;
+    }
+    _offering = true;
+    try {
+      final ready = await _controller.runJavaScriptReturningResult(
+        'location.origin === ${jsonEncode(widget.url.origin)} && window.__authenticated === true',
+      );
+      if (ready != true || !mounted || _locked || !_foreground) return;
+      final status = await _device('enroll');
+      if (mounted && (status == 'error' || status == 'expired')) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Не удалось сохранить вход по биометрии'),
+          ),
+        );
+      }
+    } on PlatformException {
+      // The WebView may have navigated while checking the current page.
+    } finally {
+      _offering = false;
+    }
+  }
+
   final _localAuth = LocalAuthentication();
   final _backgroundTime = Stopwatch();
   bool _bridgeRegistered = false;
@@ -129,7 +169,6 @@ class _ShellViewState extends State<_ShellView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _foreground) unawaited(_unlock());
     });
-    unawaited(_initialize());
   }
 
   @override
@@ -168,7 +207,7 @@ class _ShellViewState extends State<_ShellView> {
     unawaited(_requestPushPermission());
   }
 
-  Future<void> _unlock() async {
+  Future<void> _unlock({bool manual = false}) async {
     if (!_locked || _unlocking || !_foreground) return;
     setState(() {
       _unlocking = true;
@@ -181,9 +220,34 @@ class _ShellViewState extends State<_ShellView> {
           .isDeviceSupported();
       if (!mounted) return;
       if (_foreground) {
-        unlocked =
-            !supported ||
-            await _localAuth.authenticate(localizedReason: 'Unlock 3TLedger');
+        final status = await _device(
+          manual ? 'forget' : (_started ? 'resume' : 'restore'),
+        );
+        if (!mounted) return;
+        if (status == 'forgotten' || status == 'expired') {
+          _controller = WebViewController();
+          _bridge = ShellBridge(_controller, widget.url.origin);
+          _bridgeRegistered = false;
+          _started = false;
+          _loading = true;
+        }
+        _manualLogin = status == 'cancel' || status == 'error';
+        if (status == 'error') {
+          errorMessage = 'Не удалось восстановить вход. Повторите попытку.';
+        } else if (!_manualLogin) {
+          unlocked =
+              status != 'none' ||
+              !supported ||
+              await _localAuth.authenticate(localizedReason: 'Unlock 3TLedger');
+          if (unlocked && mounted && !_backgroundTime.isRunning) {
+            if (!_started) {
+              _started = true;
+              await _initialize();
+            } else if (status != 'none' && status != 'active') {
+              await _loadShell();
+            }
+          }
+        }
       }
     } on Exception catch (error) {
       debugPrint('Could not unlock 3TLedger: ${error.runtimeType}');
@@ -320,7 +384,8 @@ class _ShellViewState extends State<_ShellView> {
             _bridge.reset();
             if (mounted) setState(() => _loading = true);
           },
-          onPageFinished: (_) {
+          onPageFinished: (url) {
+            unawaited(_offerDevice(url));
             if (mounted) {
               setState(() => _loading = false);
               unawaited(_bridge.connect());
@@ -418,7 +483,10 @@ class _ShellViewState extends State<_ShellView> {
             Visibility(
               visible: _foreground && !_locked,
               maintainState: true,
-              child: WebViewWidget(controller: _controller),
+              child: WebViewWidget(
+                key: ObjectKey(_controller),
+                controller: _controller,
+              ),
             ),
             if (_foreground && !_locked && _loading && !_failed)
               const Align(
@@ -455,6 +523,13 @@ class _ShellViewState extends State<_ShellView> {
                         onPressed: _unlock,
                         child: const Text('Unlock'),
                       ),
+                      if (_manualLogin)
+                        TextButton(
+                          onPressed: () => _unlock(manual: true),
+                          child: const Text(
+                            'Забыть устройство и войти по паролю',
+                          ),
+                        ),
                     ],
                   ],
                 ),
