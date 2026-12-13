@@ -19,6 +19,8 @@ func (s *Service) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/v1/auth/start", s.startHTTP)
 	mux.HandleFunc("GET /api/v1/auth/register", s.registerHTTP)
 	mux.HandleFunc("GET /api/v1/auth/callback", s.callbackHTTP)
+	mux.HandleFunc("POST /api/v1/session/device/enroll", s.enrollHTTP)
+	mux.HandleFunc("POST /api/v1/session/device/restore", s.restoreHTTP)
 	mux.HandleFunc("POST /api/v1/session/logout", s.logoutHTTP)
 }
 
@@ -84,6 +86,7 @@ func (s *Service) callbackHTTP(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, err)
 		return
 	}
+	markEnrollment(w, 300)
 	setCredentials(w, result, int(sessionTTL/time.Second))
 	http.Redirect(w, r, s.config.PublicURL+"/", http.StatusSeeOther)
 }
@@ -102,6 +105,7 @@ func (s *Service) logoutHTTP(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, err)
 		return
 	}
+	markEnrollment(w, -1)
 	setCredentials(w, Credentials{}, -1)
 	w.WriteHeader(http.StatusNoContent)
 }
