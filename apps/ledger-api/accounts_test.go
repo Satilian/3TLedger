@@ -157,6 +157,25 @@ func TestAccounts(t *testing.T) {
 	request("GET", catPath, "", 404)
 	request("PATCH", catPath, `{"color":"red"}`, 404)
 	request("POST", "", `{"categoryId":"`+personal.Source+`"}`, 404)
+	search := "/suggestions?type=expense&q="
+	if strings.Contains(request("GET", search+"Ride", "", 200), "My Ride") {
+		t.Fatal("private suggestion leak")
+	}
+	request("GET", search+"x", "", 400)
+	if !strings.Contains(request("GET", search+"тран&locale=ru", "", 200), "Транспорт") {
+		t.Fatal("translation")
+	}
+	var results struct{ Suggestions []category }
+	check(json.Unmarshal([]byte(request("GET", search+"insurence", "", 200)), &results))
+	if len(results.Suggestions) == 0 || results.Suggestions[0].Name != "Insurance" {
+		t.Fatal(results)
+	}
+	attach := `{"categoryId":"` + results.Suggestions[0].Source + `"}`
+	request("POST", "", attach, 201)
+	request("POST", "", attach, 409)
+	if strings.Contains(request("GET", "/suggestions?type=income&q=Insurance", "", 200), "Insurance") {
+		t.Fatal("type filter")
+	}
 	check(goose.Down(sqlDB, "."))
 	check(goose.Down(sqlDB, "."))
 }

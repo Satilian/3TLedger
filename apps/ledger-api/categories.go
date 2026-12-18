@@ -69,6 +69,10 @@ func (a ledgerAPI) categories(ctx context.Context, user, event string, r *http.R
 			return e
 		}
 		switch event {
+		case "suggestions":
+			items, e := suggest(ctx, tx, user, locale, kind, q.Get("q"))
+			out = map[string]any{"suggestions": items}
+			return e
 		case "categories":
 			status := q.Get("status")
 			if status == "" {
@@ -231,4 +235,24 @@ func changeCategory(ctx context.Context, tx pgx.Tx, user, locale, id, event stri
 	_, err = tx.Exec(ctx, `INSERT INTO category_events(user_category_id,actor_id,event_type,previous_state,new_state)
  SELECT id,user_id,$3,$4,to_jsonb(u) FROM user_categories u WHERE user_id=$1 AND id=$2`, user, id, event, before)
 	return item, err
+}
+
+// Match the translated catalog label and personal overrides. A private
+// category's original name is hidden after it has been renamed.
+func suggest(ctx context.Context, tx pgx.Tx, user, locale, kind, query string) ([]category, error) {
+	query = strings.Join(strings.Fields(query), " ")
+	if n := utf8.RuneCountInString(query); n < 2 || n > 120 || kind == "" || strings.ContainsRune(query, 0) {
+		return nil, badCategory
+	}
+	rows, err := tx.Query(ctx, categorySelect+`
+ AND c.type=$3 AND (c.owner_id IS NULL OR u.id IS NOT NULL)
+ AND EXISTS (SELECT FROM (VALUES (coalesce(u.name,t.name,c.name)),(CASE WHEN c.owner_id IS NULL THEN coalesce(t.name,c.name) END)) AS labels(label)
+ WHERE strpos(lower(label),lower($4))>0 OR lower(label) % lower($4))
+ ORDER BY lower(coalesce(u.name,t.name,c.name))=lower($4) DESC,
+ starts_with(lower(coalesce(u.name,t.name,c.name)),lower($4)) DESC,
+ similarity(lower(coalesce(u.name,t.name,c.name)),lower($4)) DESC,4,c.id LIMIT 10`, user, locale, kind, query)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowToStructByPos[category])
 }
