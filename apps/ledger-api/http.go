@@ -61,6 +61,12 @@ func (a ledgerAPI) authenticate(r *http.Request) (session, int) {
 
 func (a ledgerAPI) register(mux *http.ServeMux) {
 	for pattern, event := range map[string]string{
+		"GET /api/v1/categories":                    "categories",
+		"GET /api/v1/categories/{id}":               "category",
+		"POST /api/v1/categories":                   "category_created",
+		"PATCH /api/v1/categories/{id}":             "category_updated",
+		"POST /api/v1/categories/{id}/archive":      "category_archived",
+		"POST /api/v1/categories/{id}/restore":      "category_restored",
 		"GET /api/v1/accounts":                      "list",
 		"GET /api/v1/accounts/{id}":                 "read",
 		"POST /api/v1/accounts":                     "created",
@@ -91,7 +97,16 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 	}
 	var out any
 	var err error
+	if r.Method != "GET" && r.Method != "HEAD" && (r.Header.Get("Origin") != a.publicOrigin || subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(s.CSRFToken)) != 1) {
+		http.Error(w, "invalid CSRF token or origin", 403)
+		return
+	}
 	switch event {
+	case "categories", "category", "category_created", "category_updated", "category_archived", "category_restored":
+		if event == "category_created" {
+			status = 201
+		}
+		out, err = a.categories(ctx, s.User.ID, event, r)
 	case "list":
 		var items []account
 		items, err = a.list(ctx, s.User.ID)
@@ -99,10 +114,6 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 	case "read":
 		out, err = scanAccount(a.db.QueryRow(ctx, byID, s.User.ID, id))
 	default:
-		if r.Header.Get("Origin") != a.publicOrigin || subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(s.CSRFToken)) != 1 {
-			http.Error(w, "invalid CSRF token or origin", 403)
-			return
-		}
 		m := mutation{event: event}
 		var body any
 		switch event {
@@ -125,20 +136,23 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 		out, err = a.save(ctx, s.User.ID, id, m)
 	}
 	switch {
-	case errors.Is(err, invalid):
+	case errors.Is(err, categoryConflict):
+		http.Error(w, err.Error(), 409)
+		return
+	case errors.Is(err, badCategory), errors.Is(err, invalid):
 		http.Error(w, err.Error(), 400)
 		return
 	case errors.Is(err, pgx.ErrNoRows):
 		http.NotFound(w, r)
 		return
 	case err != nil:
-		slog.Error("account request failed", "action", event)
+		slog.Error("ledger request failed", "action", event)
 		http.Error(w, "ledger unavailable", 503)
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	if json.NewEncoder(w).Encode(out) != nil {
-		slog.Warn("account response write failed")
+		slog.Warn("ledger response write failed")
 	}
 }

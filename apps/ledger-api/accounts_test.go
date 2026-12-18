@@ -72,9 +72,10 @@ func TestAccounts(t *testing.T) {
 	api.register(mux)
 	user := "00000000-0000-0000-0000-000000000001"
 	token := "token"
+	base := "/api/v1/accounts"
 	request := func(method, path, body string, status int) string {
 		t.Helper()
-		r := httptest.NewRequest(method, "/api/v1/accounts"+path, strings.NewReader(body))
+		r := httptest.NewRequest(method, base+path, strings.NewReader(body))
 		r.Header.Set("Origin", api.publicOrigin)
 		r.Header.Set("X-CSRF-Token", token)
 		r.AddCookie(&http.Cookie{Name: "__Host-ledger-session", Value: user})
@@ -129,5 +130,33 @@ func TestAccounts(t *testing.T) {
 	if !strings.Contains(request("GET", "", "", 200), `"accounts":[]`) {
 		t.Fatal("account leak")
 	}
+	base = "/api/v1/categories"
+	var list struct{ Categories []category }
+	check(json.Unmarshal([]byte(request("GET", "?locale=ru", "", 200)), &list))
+	if len(list.Categories) != 12 || !strings.Contains(request("GET", "?locale=ru", "", 200), "Жильё") {
+		t.Fatal("starter categories")
+	}
+	var personal category
+	bodyCat := `{"name":"My  Car","type":"expense","icon":"car","color":"green"}`
+	check(json.Unmarshal([]byte(request("POST", "", bodyCat, 201)), &personal))
+	catPath := "/" + personal.ID
+	request("POST", "", strings.Replace(bodyCat, "My", "my", 1), 409)
+	request("PATCH", catPath, `{"name":"  My   Ride "}`, 200)
+	request("POST", catPath+"/archive", "", 200)
+	if strings.Contains(request("GET", "", "", 200), "My Ride") {
+		t.Fatal("archive")
+	}
+	request("POST", catPath+"/restore", "", 200)
+	exec("ALTER TABLE category_events ADD CONSTRAINT force_failure CHECK (false) NOT VALID")
+	request("PATCH", catPath, `{"name":"Rollback"}`, 503)
+	exec("ALTER TABLE category_events DROP CONSTRAINT force_failure")
+	if !strings.Contains(request("GET", catPath, "", 200), "My Ride") {
+		t.Fatal("audit rollback")
+	}
+	user = "00000000-0000-0000-0000-000000000001"
+	request("GET", catPath, "", 404)
+	request("PATCH", catPath, `{"color":"red"}`, 404)
+	request("POST", "", `{"categoryId":"`+personal.Source+`"}`, 404)
+	check(goose.Down(sqlDB, "."))
 	check(goose.Down(sqlDB, "."))
 }
