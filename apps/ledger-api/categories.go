@@ -209,7 +209,16 @@ func changeCategory(ctx context.Context, tx pgx.Tx, user, locale, id, event stri
 			}
 		}
 	case "category_archived", "category_restored":
-		_, err = tx.Exec(ctx, `UPDATE user_categories SET archived_at=CASE WHEN $3 THEN now() END,updated_at=now() WHERE user_id=$1 AND id=$2`, user, id, event == "category_archived")
+		var rename *string
+		if event == "category_restored" && r.ContentLength != 0 {
+			in, fields, e := parseCategory(r, false)
+			if e != nil || len(fields) != 1 || in.Name == nil {
+				return zero, badCategory
+			}
+			rename = in.Name
+		}
+		_, err = tx.Exec(ctx, `UPDATE user_categories SET archived_at=CASE WHEN $3 THEN now() END,
+ name=coalesce($4,name),updated_at=now() WHERE user_id=$1 AND id=$2`, user, id, event == "category_archived", rename)
 	default:
 		return zero, badCategory
 	}
@@ -222,9 +231,15 @@ func changeCategory(ctx context.Context, tx pgx.Tx, user, locale, id, event stri
 	}
 	if item.Status == "active" {
 		var duplicate bool
-		err = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM user_categories u JOIN categories c ON u.category_id=c.id
- LEFT JOIN category_translations t ON t.category_id=c.id AND t.locale=$2
- WHERE u.user_id=$1 AND u.archived_at IS NULL AND u.id<>$3 AND c.type=$4 AND lower(coalesce(u.name,t.name,c.name))=lower($5))`, user, locale, id, item.Type, item.Name).Scan(&duplicate)
+		// A locale switch must never reveal two active categories with the same label.
+		err = tx.QueryRow(ctx, `WITH labels AS (
+ SELECT u.id,langs.locale,lower(coalesce(u.name,t.name,c.name)) AS label
+ FROM user_categories u JOIN categories c ON u.category_id=c.id
+ CROSS JOIN (SELECT locale FROM category_translations UNION SELECT 'en') langs
+ LEFT JOIN category_translations t ON t.category_id=c.id AND t.locale=langs.locale
+ WHERE u.user_id=$1 AND u.archived_at IS NULL AND c.type=$3
+ ) SELECT EXISTS(SELECT FROM labels a JOIN labels b USING(locale,label)
+ WHERE a.id=$2 AND a.id<>b.id)`, user, id, item.Type).Scan(&duplicate)
 		if err != nil {
 			return zero, err
 		}

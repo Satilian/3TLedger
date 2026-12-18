@@ -39,6 +39,26 @@ strings. The balance sums recorded operations, including the opening amount.
 The opening date is a calendar date, not a scheduled posting time.
 Every change records before and after snapshots in `account_events`.
 
+## Categories
+
+Migration 00002 requires PostgreSQL contrib and permission to create
+`pg_trgm`, or an existing installation on the service search path. Rollback
+keeps the extension. Use a UTF-8 database with Unicode-aware case folding.
+
+The same cookie and CSRF requirements apply under `/api/v1/categories`.
+First access initializes 12 starter links. GET returns `{categories}` filtered
+by optional `type=expense|income`, `status=active|archived` (default active)
+and `locale=ru` (English fallback). GET `/suggestions?type=expense&q=car`
+returns up to ten entries in `suggestions` with availability and catalog IDs.
+
+POST with `{"categoryId":"<catalog UUID>"}` to attach a shared entry or
+`{"type":"expense","name":"Repairs","icon":"wrench","color":"green"}`
+to create a private one. GET and PATCH `/{id}` use the personal link ID.
+PATCH supports name, icon, color and sortOrder. Null clears a display override.
+POST `/{id}/archive` or `/{id}/restore` retains that ID. Restore accepts an
+optional name to resolve a conflict atomically. Duplicate active labels
+within a type return 409, including collisions in another supported locale.
+
 ## Verification and release
 
 Run `go test ./...` and `go vet ./...`. Set `LEDGER_TEST_DATABASE_URL` to

@@ -213,9 +213,15 @@ function Editor({
       } else if (mode === "archive")
         await api(path + "/archive", undefined, "POST");
       else {
-        if (Object.values(changes).some((v) => v !== undefined))
+        if (mode === "restore")
+          await api(
+            path + "/restore",
+            undefined,
+            "POST",
+            changes.name ? { name: changes.name } : undefined,
+          );
+        else if (Object.values(changes).some((v) => v !== undefined))
           await api(path, undefined, "PATCH", changes);
-        if (mode === "restore") await api(path + "/restore", undefined, "POST");
       }
       close(true);
     } catch (e) {

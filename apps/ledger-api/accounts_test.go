@@ -33,7 +33,7 @@ func TestOpening(t *testing.T) {
 	}
 }
 
-func TestAccounts(t *testing.T) {
+func TestLedgerAPI(t *testing.T) {
 	url := os.Getenv("LEDGER_TEST_DATABASE_URL")
 	if url == "" {
 		t.Skip("set LEDGER_TEST_DATABASE_URL for PostgreSQL integration")
@@ -171,8 +171,37 @@ func TestAccounts(t *testing.T) {
 		t.Fatal(results)
 	}
 	attach := `{"categoryId":"` + results.Suggestions[0].Source + `"}`
-	request("POST", "", attach, 201)
-	request("POST", "", attach, 409)
+	codes := make(chan int, 2)
+	for range 2 {
+		go func() {
+			r := httptest.NewRequest("POST", base, strings.NewReader(attach))
+			r.Header.Set("Origin", api.publicOrigin)
+			r.Header.Set("X-CSRF-Token", token)
+			r.AddCookie(&http.Cookie{Name: "__Host-ledger-session", Value: user})
+			r.AddCookie(&http.Cookie{Name: "__Host-ledger-csrf", Value: "csrf"})
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, r)
+			codes <- w.Code
+		}()
+	}
+	first, second := <-codes, <-codes
+	if !(first == 201 && second == 409 || first == 409 && second == 201) {
+		t.Fatal(first, second)
+	}
+	request("POST", "", strings.Replace(bodyCat, "My  Car", "ЖИЛЬЁ", 1), 409)
+	check(json.Unmarshal([]byte(request("POST", "", bodyCat, 201)), &personal))
+	catPath = "/" + personal.ID
+	request("POST", catPath+"/archive", "", 200)
+	request("POST", "", bodyCat, 201)
+	request("POST", catPath+"/restore", "", 409)
+	request("POST", catPath+"/restore", `{"name":"Housing"}`, 409)
+	if !strings.Contains(request("GET", "?status=archived", "", 200), "My Car") {
+		t.Fatal("failed restore mutated archived item")
+	}
+	check(json.Unmarshal([]byte(request("POST", catPath+"/restore", `{"name":"Company car"}`, 200)), &personal))
+	if personal.Name != "Company car" || "/"+personal.ID != catPath || personal.Status != "active" {
+		t.Fatal(personal)
+	}
 	if strings.Contains(request("GET", "/suggestions?type=income&q=Insurance", "", 200), "Insurance") {
 		t.Fatal("type filter")
 	}
