@@ -7,7 +7,7 @@
 ## Personal Finance
 
 - Accounts
-- Categories
+- [Categories](CATEGORIES_PLAN.md)
 - Transactions
 - Income
 - Expenses
