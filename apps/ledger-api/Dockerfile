@@ -1,6 +1,6 @@
 FROM golang:1.23-alpine AS build
 WORKDIR /src
-COPY go.mod go.sum main.go accounts.go http.go ./
+COPY go.mod go.sum *.go ./
 COPY internal ./internal
 COPY cmd ./cmd
 COPY migrations ./migrations
