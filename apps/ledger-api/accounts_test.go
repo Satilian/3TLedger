@@ -60,6 +60,8 @@ func TestAccounts(t *testing.T) {
 	goose.SetBaseFS(migrations.Files)
 	check(goose.SetDialect("postgres"))
 	check(goose.Up(sqlDB, "."))
+	check(goose.Down(sqlDB, "."))
+	check(goose.Up(sqlDB, "."))
 	identity := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cookie, _ := r.Cookie("__Host-ledger-session")
 		fmt.Fprintf(w, `{"user":{"id":"%s"},"csrfToken":"token"}`, cookie.Value)
