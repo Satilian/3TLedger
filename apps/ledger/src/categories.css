@@ -1,0 +1,214 @@
+.ledger-categories {
+  container-type: inline-size;
+  color: #111827;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  --accent: #5457d6;
+  --line: #dfe3eb;
+}
+.ledger-categories :is(h1, h2) {
+  font: 600 26px/1.25 var(--shell-heading-font, Georgia, serif);
+  margin: 0;
+}
+.ledger-categories h2 {
+  font-size: 21px;
+}
+.ledger-categories small {
+  font-size: 12px;
+  color: #596477;
+}
+.ledger-categories button {
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: inherit;
+  background: white;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.ledger-categories button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.ledger-categories button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ledger-categories :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ledger-categories :is(.cat-primary, .cat-tabs button[aria-pressed="true"]) {
+  background: var(--accent);
+  color: white;
+}
+.ledger-categories .cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ledger-categories header > div {
+  margin-right: auto;
+}
+.ledger-categories .cat-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.ledger-categories .cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ledger-categories .cat-grid button {
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  min-height: 157px;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 2px 4px #17255408;
+}
+.ledger-categories .cat-grid strong {
+  font-size: 16px;
+  max-width: 100%;
+}
+.ledger-categories .cat-grid .cat-row {
+  width: 100%;
+  margin-top: auto;
+}
+.ledger-categories .cat-grid b {
+  color: #111827;
+  display: block;
+  font: 600 14px monospace;
+}
+.ledger-categories .cat-grid .cat-tile {
+  align-items: center;
+  background: transparent;
+  border-style: dashed;
+  color: var(--accent);
+}
+.ledger-categories .cat-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: color-mix(in srgb, currentColor 10%, white);
+  border-radius: 10px;
+}
+.ledger-categories dialog {
+  box-sizing: border-box;
+  width: min(456px, calc(100vw - 32px));
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  box-shadow: 0 16px 70px #11182730;
+}
+.ledger-categories dialog::backdrop {
+  background: #11182770;
+}
+.ledger-categories form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px;
+}
+.ledger-categories input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  border: 1px solid #8791a3;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px;
+}
+.ledger-categories fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.ledger-categories fieldset button {
+  width: 44px;
+  padding: 0;
+}
+.ledger-categories fieldset button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #eef2ff;
+  color: var(--accent);
+}
+.ledger-categories fieldset span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: white;
+}
+.ledger-categories .cat-suggest {
+  max-height: 200px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 5px;
+}
+.ledger-categories .cat-suggest button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+}
+.ledger-categories .cat-suggest button small {
+  margin-left: auto;
+}
+.ledger-categories [role="alert"] {
+  color: #a12139;
+}
+.ledger-categories footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 8px 0;
+}
+@container (max-width:850px) {
+  .ledger-categories .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:490px) {
+  .ledger-categories .cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .ledger-categories header span {
+    display: none;
+  }
+  .ledger-categories .cat-tabs button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .ledger-categories h1 {
+    font-size: 22px;
+  }
+}

@@ -15,7 +15,3 @@ export function Expenses() {
 export function Transfers() {
   return createElement("p", null, "Transfers are coming soon.");
 }
-
-export function Categories() {
-  return createElement("p", null, "Categories are coming soon.");
-}

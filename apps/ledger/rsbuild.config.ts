@@ -44,7 +44,7 @@ export default defineConfig(({ env }: ConfigParams) => {
           Income: "./src/Placeholders.tsx",
           Expenses: "./src/Placeholders.tsx",
           Transfers: "./src/Placeholders.tsx",
-          Categories: "./src/Placeholders.tsx",
+          Categories: "./src/Categories.tsx",
         },
         externals: [{ name: "react", requiredVersion: "^19.2.8", singleton: true }, "react-dom"],
         shared: [{ name: "react", requiredVersion: "^19.2.8", singleton: true }, "react-dom"],
