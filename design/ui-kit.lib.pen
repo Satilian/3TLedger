@@ -12384,6 +12384,300 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "lf19",
+      "name": "transaction-form",
+      "children": [
+        {
+          "id": "lf7",
+          "type": "ref",
+          "ref": "KupRp",
+          "name": "Title",
+          "content": "Add expense"
+        },
+        {
+          "type": "frame",
+          "id": "lf6",
+          "name": "Transaction type",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf1",
+              "name": "Expense",
+              "children": [
+                {
+                  "id": "lf0",
+                  "type": "ref",
+                  "ref": "Z6gGa",
+                  "name": "Expense",
+                  "content": "Expense",
+                  "fill": "$color-white"
+                }
+              ],
+              "height": 44,
+              "width": "fill_container",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "cornerRadius": "$radius-md",
+              "fill": "$color-primary"
+            },
+            {
+              "type": "frame",
+              "id": "lf3",
+              "name": "Income",
+              "children": [
+                {
+                  "id": "lf2",
+                  "type": "ref",
+                  "ref": "Z6gGa",
+                  "name": "Income",
+                  "content": "Income",
+                  "fill": "$color-text-secondary"
+                }
+              ],
+              "height": 44,
+              "width": "fill_container",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "cornerRadius": "$radius-md",
+              "fill": "$color-bg-alt"
+            },
+            {
+              "type": "frame",
+              "id": "lf5",
+              "name": "Transfer",
+              "children": [
+                {
+                  "id": "lf4",
+                  "type": "ref",
+                  "ref": "Z6gGa",
+                  "name": "Transfer",
+                  "content": "Transfer",
+                  "fill": "$color-text-secondary"
+                }
+              ],
+              "height": 44,
+              "width": "fill_container",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "cornerRadius": "$radius-md",
+              "fill": "$color-bg-alt"
+            }
+          ],
+          "width": "fill_container",
+          "padding": 4,
+          "fill": "$color-bg-alt",
+          "cornerRadius": "$radius-xl"
+        },
+        {
+          "id": "lf9",
+          "type": "ref",
+          "ref": "R4DURX",
+          "name": "Account",
+          "width": "fill_container",
+          "descendants": {
+            "NPRr6": {
+              "content": "Account",
+              "fontSize": 14
+            },
+            "CS4J9": {
+              "height": 46
+            },
+            "CS4J9/EY2An": {
+              "content": "Main Checking · USD",
+              "fontSize": 14,
+              "fill": "$color-text"
+            },
+            "CS4J9/B2Fxuf": {
+              "enabled": true,
+              "width": 20,
+              "height": 20,
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "lf8",
+                  "iconFontFamily": "lucide",
+                  "iconFontName": "chevron-down",
+                  "width": 18,
+                  "height": 18,
+                  "fill": "$color-text-secondary"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lf11",
+          "type": "ref",
+          "ref": "R4DURX",
+          "name": "Category",
+          "width": "fill_container",
+          "descendants": {
+            "NPRr6": {
+              "content": "Category",
+              "fontSize": 14
+            },
+            "CS4J9": {
+              "height": 46
+            },
+            "CS4J9/EY2An": {
+              "content": "Groceries",
+              "fontSize": 14,
+              "fill": "$color-text"
+            },
+            "CS4J9/B2Fxuf": {
+              "enabled": true,
+              "width": 20,
+              "height": 20,
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "lf10",
+                  "iconFontFamily": "lucide",
+                  "iconFontName": "chevron-down",
+                  "width": 18,
+                  "height": 18,
+                  "fill": "$color-text-secondary"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lf12",
+          "type": "ref",
+          "ref": "R4DURX",
+          "name": "Amount · USD",
+          "width": "fill_container",
+          "descendants": {
+            "NPRr6": {
+              "content": "Amount · USD",
+              "fontSize": 14
+            },
+            "CS4J9": {
+              "height": 46
+            },
+            "CS4J9/EY2An": {
+              "content": "127.50",
+              "fontSize": 14,
+              "fill": "$color-text"
+            }
+          }
+        },
+        {
+          "id": "lf14",
+          "type": "ref",
+          "ref": "R4DURX",
+          "name": "Date",
+          "width": "fill_container",
+          "descendants": {
+            "NPRr6": {
+              "content": "Date",
+              "fontSize": 14
+            },
+            "CS4J9": {
+              "height": 46
+            },
+            "CS4J9/EY2An": {
+              "content": "Jul 26, 2026",
+              "fontSize": 14,
+              "fill": "$color-text"
+            },
+            "CS4J9/B2Fxuf": {
+              "enabled": true,
+              "width": 20,
+              "height": 20,
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "lf13",
+                  "iconFontFamily": "lucide",
+                  "iconFontName": "calendar",
+                  "width": 18,
+                  "height": 18,
+                  "fill": "$color-text-secondary"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lf15",
+          "type": "ref",
+          "ref": "R4DURX",
+          "name": "Note (optional)",
+          "width": "fill_container",
+          "descendants": {
+            "NPRr6": {
+              "content": "Note (optional)",
+              "fontSize": 14
+            },
+            "CS4J9": {
+              "height": 46
+            },
+            "CS4J9/EY2An": {
+              "content": "Whole Foods Market",
+              "fontSize": 14,
+              "fill": "$color-text"
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "lf18",
+          "name": "Actions",
+          "children": [
+            {
+              "id": "lf17",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Cancel",
+              "height": 48,
+              "width": 100,
+              "justifyContent": "center",
+              "fill": "$color-bg-alt",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Cancel",
+                  "fontSize": 14,
+                  "fill": "$color-text-secondary"
+                }
+              }
+            },
+            {
+              "id": "lf16",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Save",
+              "height": 48,
+              "width": "fill_container",
+              "justifyContent": "center",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Add expense",
+                  "fontSize": 14
+                }
+              }
+            }
+          ],
+          "gap": 12,
+          "width": "fill_container"
+        }
+      ],
+      "x": 7900,
+      "y": -3724,
+      "width": 480,
+      "layout": "vertical",
+      "gap": 18,
+      "padding": 24,
+      "cornerRadius": "$radius-xl",
+      "fill": "$color-white",
+      "stroke": "$color-border-light",
+      "strokeWidth": 1,
+      "strokeAlignment": "inner",
+      "reusable": true
     }
   ],
   "variables": {

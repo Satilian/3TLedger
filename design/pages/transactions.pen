@@ -7763,6 +7763,708 @@
           ]
         }
       }
+    },
+    {
+      "type": "frame",
+      "id": "lf24",
+      "name": "transactions-add-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf23",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf21",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf20",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf22",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Add expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add expense"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf29",
+      "name": "transactions-add-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf28",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf26",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf25",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf27",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf34",
+      "name": "transactions-add-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf33",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf31",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf30",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf32",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf39",
+      "name": "transactions-add-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf38",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf36",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf35",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf37",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Add expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add expense"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf44",
+      "name": "transactions-add-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf43",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf41",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf40",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf42",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf49",
+      "name": "transactions-add-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf48",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf46",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf45",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf47",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf54",
+      "name": "transactions-add-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf53",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf51",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf50",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf52",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Add expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add expense"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf59",
+      "name": "transactions-add-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf58",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf56",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf55",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf57",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf64",
+      "name": "transactions-add-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf63",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf61",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf60",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf62",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add transfer"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {

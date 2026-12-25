@@ -71,9 +71,48 @@
           "content": "July 2026 · All sources"
         },
         "Z:erba6/Z:iy81x": {
-          "enabled": false,
-          "width": 0,
-          "height": 0
+          "type": "frame",
+          "id": "lf65",
+          "name": "Transaction actions",
+          "children": [
+            {
+              "id": "lf66",
+              "type": "ref",
+              "ref": "Z:AbSy4",
+              "name": "Add Income",
+              "height": 44,
+              "descendants": {
+                "Z:tZR2x": {
+                  "enabled": true,
+                  "width": 16,
+                  "height": 16,
+                  "children": [
+                    {
+                      "id": "lf67",
+                      "type": "ref",
+                      "ref": "Z:zLB8n",
+                      "name": "Add transaction icon",
+                      "width": 16,
+                      "height": 16,
+                      "descendants": {
+                        "Z:xKbhj": {
+                          "stroke": "$Z:color-white"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Z:HSwj7": {
+                  "content": "Add Income"
+                },
+                "Z:e8aL7": {
+                  "enabled": false,
+                  "width": 0,
+                  "height": 0
+                }
+              }
+            }
+          ]
         },
         "Z:F8eOwV": {
           "type": "frame",
@@ -2649,9 +2688,48 @@
           "content": "July 2026 · All sources"
         },
         "Z:dBfag/Z:iy81x": {
-          "enabled": false,
-          "width": 0,
-          "height": 0
+          "type": "frame",
+          "id": "lf73",
+          "name": "Transaction actions",
+          "children": [
+            {
+              "id": "lf74",
+              "type": "ref",
+              "ref": "Z:AbSy4",
+              "name": "Add Income",
+              "height": 44,
+              "descendants": {
+                "Z:tZR2x": {
+                  "enabled": true,
+                  "width": 16,
+                  "height": 16,
+                  "children": [
+                    {
+                      "id": "lf75",
+                      "type": "ref",
+                      "ref": "Z:zLB8n",
+                      "name": "Add transaction icon",
+                      "width": 16,
+                      "height": 16,
+                      "descendants": {
+                        "Z:xKbhj": {
+                          "stroke": "$Z:color-white"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Z:HSwj7": {
+                  "content": "Add Income"
+                },
+                "Z:e8aL7": {
+                  "enabled": false,
+                  "width": 0,
+                  "height": 0
+                }
+              }
+            }
+          ]
         },
         "Z:j6N8d1": {
           "type": "frame",
@@ -4686,9 +4764,48 @@
           "content": "July 2026 · All sources"
         },
         "Z:MQl1t/Z:iy81x": {
-          "enabled": false,
-          "width": 0,
-          "height": 0
+          "type": "frame",
+          "id": "lf81",
+          "name": "Transaction actions",
+          "children": [
+            {
+              "id": "lf82",
+              "type": "ref",
+              "ref": "Z:AbSy4",
+              "name": "Add Income",
+              "height": 44,
+              "descendants": {
+                "Z:tZR2x": {
+                  "enabled": true,
+                  "width": 16,
+                  "height": 16,
+                  "children": [
+                    {
+                      "id": "lf83",
+                      "type": "ref",
+                      "ref": "Z:zLB8n",
+                      "name": "Add transaction icon",
+                      "width": 16,
+                      "height": 16,
+                      "descendants": {
+                        "Z:xKbhj": {
+                          "stroke": "$Z:color-white"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Z:HSwj7": {
+                  "content": "Add Income"
+                },
+                "Z:e8aL7": {
+                  "enabled": false,
+                  "width": 0,
+                  "height": 0
+                }
+              }
+            }
+          ]
         },
         "Z:VwSNT": {
           "type": "frame",
@@ -6650,6 +6767,219 @@
           ]
         }
       }
+    },
+    {
+      "type": "frame",
+      "id": "lf72",
+      "name": "income-add-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf71",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf69",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf68",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf70",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf6": {
+                  "enabled": false
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf80",
+      "name": "income-add-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf79",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf77",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf76",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf78",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf6": {
+                  "enabled": false
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf88",
+      "name": "income-add-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf87",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf85",
+              "name": "Return to list",
+              "children": [
+                {
+                  "id": "lf84",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf86",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Add income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf6": {
+                  "enabled": false
+                },
+                "Z:lf7": {
+                  "content": "Add income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Add income"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 1840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {
