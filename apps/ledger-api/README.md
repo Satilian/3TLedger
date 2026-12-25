@@ -74,7 +74,7 @@ and the authenticated accounts list through the same-origin API gateway.
 
 ## Transactions
 
-Apply migration 00003 before deploying the API. GET /api/v1/operations returns
+Apply migrations through 00004 before deploying the API. GET /api/v1/operations returns
 the signed-in user's transaction history, newest operation date first. Opening
 balances are excluded. A transfer appears once. History currently has no paging.
 
@@ -99,5 +99,12 @@ positive decimal strings. The server assigns signs to the account postings.
 POST returns 201 with the transaction ID and fields. Check history before retrying
 a request with an unknown outcome, as repeated submissions create new entries.
 
-Postings and the transaction.created outbox row commit together. Delivery to the
-event broker is pending. Migration rollback refuses to discard posted transactions.
+PUT /api/v1/operations/{id} accepts the same complete body as POST and
+returns the updated transaction with its original ID. DELETE on the same path
+returns the removed ID. Both require the same session, Origin and CSRF headers.
+Unknown entries and entries owned by another user return 404.
+
+The transaction, all affected postings and the corresponding outbox event
+(transaction.created, transaction.updated or transaction.deleted) commit together.
+Deletion retains the last snapshot in the outbox. Delivery to the event broker
+is pending. Migration rollback refuses to discard historical events.

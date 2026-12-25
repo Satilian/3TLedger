@@ -38,7 +38,7 @@ func (a ledgerAPI) history(ctx context.Context, user string) ([]transaction, err
 	})
 }
 
-func (a ledgerAPI) postOperation(ctx context.Context, user string, in transactionInput) (transaction, error) {
+func (a ledgerAPI) saveOperation(ctx context.Context, user, id string, in transactionInput) (transaction, error) {
 	in.Note = strings.TrimSpace(in.Note)
 	var result transaction
 	var accountID, other pgtype.UUID
@@ -56,6 +56,11 @@ func (a ledgerAPI) postOperation(ctx context.Context, user string, in transactio
 	}
 	result.transactionInput = in
 	err := pgx.BeginFunc(ctx, a.db, func(tx pgx.Tx) error {
+		if id != "" {
+			if err := clearPostings(ctx, tx, user, id); err != nil {
+				return err
+			}
+		}
 		// Lock both accounts in stable order so opposing transfers can run concurrently.
 		rows, err := tx.Query(ctx, `SELECT currency FROM accounts WHERE user_id=$1 AND archived_at IS NULL
  AND (id=$2 OR id=nullif($3::text,'')::uuid) ORDER BY id FOR SHARE`, user, accountID, in.Destination)
@@ -83,9 +88,17 @@ func (a ledgerAPI) postOperation(ctx context.Context, user string, in transactio
 				return invalid
 			}
 		}
-		err = tx.QueryRow(ctx, `INSERT INTO transactions(user_id,account_id,destination_id,category_id,type,amount,operation_date,note)
+		event := "transaction.created"
+		if id == "" {
+			err = tx.QueryRow(ctx, `INSERT INTO transactions(user_id,account_id,destination_id,category_id,type,amount,operation_date,note)
  VALUES($1,$2,nullif($3::text,'')::uuid,nullif($4::text,'')::uuid,$5,$6::text::numeric,$7::text::date,$8) RETURNING id::text`,
-			user, accountID, in.Destination, in.Category, in.Kind, in.Amount, in.Date, in.Note).Scan(&result.ID)
+				user, accountID, in.Destination, in.Category, in.Kind, in.Amount, in.Date, in.Note).Scan(&result.ID)
+		} else {
+			event = "transaction.updated"
+			err = tx.QueryRow(ctx, `UPDATE transactions SET account_id=$2,destination_id=nullif($3::text,'')::uuid,
+ category_id=nullif($4::text,'')::uuid,type=$5,amount=$6::text::numeric,operation_date=$7::text::date,note=$8
+ WHERE user_id=$1 AND id=$9 RETURNING id::text`, user, accountID, in.Destination, in.Category, in.Kind, in.Amount, in.Date, in.Note, id).Scan(&result.ID)
+		}
 		if err != nil {
 			return err
 		}
@@ -96,10 +109,37 @@ func (a ledgerAPI) postOperation(ctx context.Context, user string, in transactio
 		if err != nil {
 			return err
 		}
-		_, err = tx.Exec(ctx, `INSERT INTO transaction_outbox(transaction_id,payload)
- SELECT t.id,to_jsonb(t)||jsonb_build_object('currency',a.currency,'amount',t.amount::text)
- FROM transactions t JOIN accounts a ON a.id=t.account_id WHERE t.id=$1`, result.ID)
-		return err
+		return recordEvent(ctx, tx, result.ID, event)
 	})
 	return result, err
+}
+
+func clearPostings(ctx context.Context, tx pgx.Tx, user, id string) error {
+	// Serialize edits and deletes before reversing either leg.
+	var locked string
+	if err := tx.QueryRow(ctx, `SELECT id::text FROM transactions WHERE user_id=$1 AND id=$2 FOR UPDATE`, user, id).Scan(&locked); err != nil {
+		return err
+	}
+	_, err := tx.Exec(ctx, `DELETE FROM operations WHERE transaction_id=$1`, locked)
+	return err
+}
+
+func recordEvent(ctx context.Context, tx pgx.Tx, id, event string) error {
+	_, err := tx.Exec(ctx, `INSERT INTO transaction_outbox(transaction_id,event_type,payload)
+ SELECT t.id,$2,to_jsonb(t)||jsonb_build_object('currency',a.currency,'amount',t.amount::text)
+ FROM transactions t JOIN accounts a ON a.id=t.account_id WHERE t.id=$1`, id, event)
+	return err
+}
+
+func (a ledgerAPI) deleteOperation(ctx context.Context, user, id string) error {
+	return pgx.BeginFunc(ctx, a.db, func(tx pgx.Tx) error {
+		if err := clearPostings(ctx, tx, user, id); err != nil {
+			return err
+		}
+		if err := recordEvent(ctx, tx, id, "transaction.deleted"); err != nil {
+			return err
+		}
+		_, err := tx.Exec(ctx, `DELETE FROM transactions WHERE user_id=$1 AND id=$2`, user, id)
+		return err
+	})
 }

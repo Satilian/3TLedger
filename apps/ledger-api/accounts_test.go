@@ -249,6 +249,11 @@ func TestLedgerAPI(t *testing.T) {
 	}
 	user = "00000000-0000-0000-0000-000000000002"
 	post(in, 404)
+	path = "/" + history[0].ID
+	payload, err := json.Marshal(in)
+	check(err)
+	request("PUT", path, string(payload), 404)
+	request("DELETE", path, "", 404)
 	if strings.TrimSpace(request("GET", "", "", 200)) != "[]" {
 		t.Fatal("history leaked")
 	}
@@ -266,11 +271,56 @@ func TestLedgerAPI(t *testing.T) {
 	if personal.Count != 1 || personal.Totals != "12.34 RUB" {
 		t.Fatal(personal)
 	}
+	base = "/api/v1/operations"
+	in.Kind = "expense"
+	in.Category = personal.ID
+	in.Account = dest.ID
+	in.Destination = ""
+	in.Amount = "20"
+	payload, err = json.Marshal(in)
+	check(err)
+	checkBalance := func(id, want string) {
+		t.Helper()
+		base = "/api/v1/accounts"
+		defer func() { base = "/api/v1/operations" }()
+		var got account
+		check(json.Unmarshal([]byte(request("GET", "/"+id, "", 200)), &got))
+		if got.Balance != want {
+			t.Fatal(got)
+		}
+	}
+	// An event write failure must also roll back every posting.
+	exec("ALTER TABLE transaction_outbox ADD CONSTRAINT fail_change CHECK (event_type='transaction.created')")
+	request("PUT", path, string(payload), 503)
+	request("DELETE", path, "", 503)
+	checkBalance(source.ID, "-12512.84")
+	checkBalance(dest.ID, "-12488.16")
+	exec("ALTER TABLE transaction_outbox DROP CONSTRAINT fail_change")
+	request("PUT", path, string(payload), 200)
+	checkBalance(source.ID, "-12500.5")
+	checkBalance(dest.ID, "-12520.5")
+	request("DELETE", path, "", 200)
+	request("DELETE", path, "", 404)
+	checkBalance(dest.ID, "-12500.5")
+	check(db.QueryRow(ctx, "SELECT count(*) FROM transaction_outbox WHERE transaction_id=$1", history[0].ID).Scan(&count))
+	if count != 3 {
+		t.Fatal(count)
+	}
+	in.Kind = "transfer"
+	in.Category = ""
+	in.Destination = source.ID
+	post(in, 201)
+	checkBalance(dest.ID, "-12520.5")
+	checkBalance(source.ID, "-12480.5")
+	check(json.Unmarshal([]byte(request("GET", "", "", 200)), &history))
+	request("DELETE", "/"+history[0].ID, "", 200)
+	checkBalance(source.ID, "-12500.5")
+	checkBalance(dest.ID, "-12500.5")
 	if goose.Down(sqlDB, ".") == nil {
 		t.Fatal("rollback lost transactions")
 	}
 	exec("TRUNCATE transaction_outbox,operations,transactions")
-	for range 3 {
+	for range 4 {
 		check(goose.Down(sqlDB, "."))
 	}
 }
