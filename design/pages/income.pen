@@ -6980,6 +6980,645 @@
       "alignItems": "center",
       "padding": 48,
       "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf712",
+      "name": "income-details-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf713",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf714",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf715",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf716",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf717",
+      "name": "income-edit-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf718",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf719",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf720",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf721",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf722",
+      "name": "income-delete-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf723",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf724",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf725",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf726",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf727",
+      "name": "income-details-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf728",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf729",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf730",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf731",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf732",
+      "name": "income-edit-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf733",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf734",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf735",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf736",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf737",
+      "name": "income-delete-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf738",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf739",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf740",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf741",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf742",
+      "name": "income-details-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf743",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf744",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf745",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Income",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf746",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf747",
+      "name": "income-edit-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf748",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf749",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf750",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf751",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf752",
+      "name": "income-delete-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf753",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf754",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf755",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf756",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {

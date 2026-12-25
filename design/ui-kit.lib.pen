@@ -12678,6 +12678,358 @@
       "strokeWidth": 1,
       "strokeAlignment": "inner",
       "reusable": true
+    },
+    {
+      "type": "frame",
+      "id": "lf514",
+      "name": "transaction-details",
+      "children": [
+        {
+          "id": "lf500",
+          "type": "ref",
+          "ref": "KupRp",
+          "name": "Title",
+          "content": "Expense details"
+        },
+        {
+          "type": "frame",
+          "id": "lf504",
+          "name": "Summary",
+          "children": [
+            {
+              "id": "lf501",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "−$127.50",
+              "content": "−$127.50",
+              "fontSize": 26,
+              "fontWeight": "700"
+            },
+            {
+              "id": "lf502",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Whole Foods Market",
+              "content": "Whole Foods Market",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "id": "lf503",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Jul 26, 2026",
+              "content": "Jul 26, 2026",
+              "fill": "$color-text-secondary"
+            }
+          ],
+          "layout": "vertical",
+          "gap": 6,
+          "width": "fill_container",
+          "padding": 16,
+          "cornerRadius": "$radius-md",
+          "fill": "$color-bg-alt"
+        },
+        {
+          "type": "frame",
+          "id": "lf507",
+          "name": "Account",
+          "children": [
+            {
+              "id": "lf505",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Account",
+              "content": "Account",
+              "fill": "$color-text-secondary"
+            },
+            {
+              "id": "lf506",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Main Checking · USD",
+              "content": "Main Checking · USD",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4
+        },
+        {
+          "type": "frame",
+          "id": "lf510",
+          "name": "Category",
+          "children": [
+            {
+              "id": "lf508",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Category",
+              "content": "Category",
+              "fill": "$color-text-secondary"
+            },
+            {
+              "id": "lf509",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Groceries",
+              "content": "Groceries",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4
+        },
+        {
+          "type": "frame",
+          "id": "lf513",
+          "name": "Actions",
+          "children": [
+            {
+              "id": "lf511",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Delete",
+              "height": 48,
+              "width": "fill_container",
+              "justifyContent": "center",
+              "fill": "$color-error-bg",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Delete",
+                  "fontSize": 14,
+                  "fill": "$color-text"
+                }
+              }
+            },
+            {
+              "id": "lf512",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Edit",
+              "height": 48,
+              "width": "fill_container",
+              "justifyContent": "center",
+              "fill": "$color-primary",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Edit",
+                  "fontSize": 14,
+                  "fill": "$color-white"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "gap": 12
+        }
+      ],
+      "x": 8500,
+      "y": -3724,
+      "width": 480,
+      "reusable": true,
+      "padding": 24,
+      "layout": "vertical",
+      "gap": 20,
+      "fill": "$color-white",
+      "cornerRadius": "$radius-xl",
+      "stroke": "$color-border-light",
+      "strokeWidth": 1,
+      "strokeAlignment": "inner"
+    },
+    {
+      "type": "frame",
+      "id": "lf531",
+      "name": "transaction-delete",
+      "children": [
+        {
+          "id": "lf515",
+          "type": "ref",
+          "ref": "KupRp",
+          "name": "Title",
+          "content": "Delete expense?"
+        },
+        {
+          "type": "frame",
+          "id": "lf519",
+          "name": "Summary",
+          "children": [
+            {
+              "id": "lf516",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "−$127.50",
+              "content": "−$127.50",
+              "fontSize": 26,
+              "fontWeight": "700"
+            },
+            {
+              "id": "lf517",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Whole Foods Market",
+              "content": "Whole Foods Market",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "id": "lf518",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Jul 26, 2026",
+              "content": "Jul 26, 2026",
+              "fill": "$color-text-secondary"
+            }
+          ],
+          "layout": "vertical",
+          "gap": 6,
+          "width": "fill_container",
+          "padding": 16,
+          "cornerRadius": "$radius-md",
+          "fill": "$color-bg-alt"
+        },
+        {
+          "type": "frame",
+          "id": "lf522",
+          "name": "Account",
+          "children": [
+            {
+              "id": "lf520",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Account",
+              "content": "Account",
+              "fill": "$color-text-secondary"
+            },
+            {
+              "id": "lf521",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Main Checking · USD",
+              "content": "Main Checking · USD",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4
+        },
+        {
+          "type": "frame",
+          "id": "lf525",
+          "name": "Category",
+          "children": [
+            {
+              "id": "lf523",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Category",
+              "content": "Category",
+              "fill": "$color-text-secondary"
+            },
+            {
+              "id": "lf524",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Groceries",
+              "content": "Groceries",
+              "fontSize": 14,
+              "width": "fill_container",
+              "textGrowth": "fixed-width"
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4
+        },
+        {
+          "type": "frame",
+          "id": "lf527",
+          "name": "Balance warning",
+          "children": [
+            {
+              "id": "lf526",
+              "type": "ref",
+              "ref": "Z6gGa",
+              "name": "Main Checking will increase by $127.50. This cannot be undone.",
+              "content": "Main Checking will increase by $127.50. This cannot be undone.",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "fontSize": 14,
+              "fill": "$color-text"
+            }
+          ],
+          "padding": 14,
+          "width": "fill_container",
+          "fill": "$color-error-bg",
+          "cornerRadius": "$radius-md"
+        },
+        {
+          "type": "frame",
+          "id": "lf530",
+          "name": "Actions",
+          "children": [
+            {
+              "id": "lf528",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Cancel",
+              "height": 48,
+              "width": "fill_container",
+              "justifyContent": "center",
+              "fill": "$color-bg-alt",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Cancel",
+                  "fontSize": 14,
+                  "fill": "$color-text"
+                }
+              }
+            },
+            {
+              "id": "lf529",
+              "type": "ref",
+              "ref": "AbSy4",
+              "name": "Delete",
+              "height": 48,
+              "width": "fill_container",
+              "justifyContent": "center",
+              "fill": "$color-error",
+              "descendants": {
+                "HSwj7": {
+                  "content": "Delete",
+                  "fontSize": 14,
+                  "fill": "$color-white"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "gap": 12
+        }
+      ],
+      "x": 9100,
+      "y": -3724,
+      "width": 480,
+      "reusable": true,
+      "padding": 24,
+      "layout": "vertical",
+      "gap": 20,
+      "fill": "$color-white",
+      "cornerRadius": "$radius-xl",
+      "stroke": "$color-border-light",
+      "strokeWidth": 1,
+      "strokeAlignment": "inner"
     }
   ],
   "variables": {

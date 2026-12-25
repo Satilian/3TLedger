@@ -8465,6 +8465,1878 @@
       "alignItems": "center",
       "padding": 48,
       "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf532",
+      "name": "transactions-details-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf533",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf534",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf535",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf536",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf537",
+      "name": "transactions-edit-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf538",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf539",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf540",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf541",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 7840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf542",
+      "name": "transactions-delete-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf543",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf544",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf545",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf546",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 10840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf547",
+      "name": "transactions-details-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf548",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf549",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf550",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf551",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 5840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf552",
+      "name": "transactions-edit-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf553",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf554",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf555",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf556",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 8840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf557",
+      "name": "transactions-delete-income-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf558",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf559",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf560",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf561",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 11840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf562",
+      "name": "transactions-details-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf563",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf564",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf565",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf566",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 6840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf567",
+      "name": "transactions-edit-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf568",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf569",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf570",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf571",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 9840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf572",
+      "name": "transactions-delete-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf573",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf574",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf575",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf576",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 12840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf577",
+      "name": "transactions-details-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf578",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf579",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf580",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf581",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf582",
+      "name": "transactions-edit-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf583",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf584",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf585",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf586",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 7840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf587",
+      "name": "transactions-delete-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf588",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf589",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf590",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf591",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 10840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf592",
+      "name": "transactions-details-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf593",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf594",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf595",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf596",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 5840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf597",
+      "name": "transactions-edit-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf598",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf599",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf600",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf601",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 8840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf602",
+      "name": "transactions-delete-income-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf603",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf604",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf605",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf606",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 11840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf607",
+      "name": "transactions-details-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf608",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf609",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf610",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf611",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 6840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf612",
+      "name": "transactions-edit-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf613",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf614",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf615",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf616",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 9840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf617",
+      "name": "transactions-delete-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf618",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf619",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf620",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf621",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 12840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf622",
+      "name": "transactions-details-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf623",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf624",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf625",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf626",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf627",
+      "name": "transactions-edit-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf628",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf629",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf630",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf631",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 7840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf632",
+      "name": "transactions-delete-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf633",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf634",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf635",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf636",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 10840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf637",
+      "name": "transactions-details-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf638",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf639",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf640",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf641",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Income details"
+                },
+                "Z:lf501": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf509": {
+                  "content": "Salary"
+                },
+                "Z:lf502": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 5840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf642",
+      "name": "transactions-edit-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf643",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf644",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf645",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf646",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf3": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf2": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit income"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Salary"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "5500.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Monthly salary"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 8840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf647",
+      "name": "transactions-delete-income-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf648",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf649",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf650",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf651",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete income",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete income?"
+                },
+                "Z:lf516": {
+                  "content": "+$5,500.00"
+                },
+                "Z:lf524": {
+                  "content": "Salary"
+                },
+                "Z:lf517": {
+                  "content": "Monthly salary"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will decrease by $5,500.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 11840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf652",
+      "name": "transactions-details-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf653",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf654",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf655",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transactions",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf656",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 6840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf657",
+      "name": "transactions-edit-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf658",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf659",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf660",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf661",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 9840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf662",
+      "name": "transactions-delete-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf663",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf664",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf665",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf666",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 12840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {

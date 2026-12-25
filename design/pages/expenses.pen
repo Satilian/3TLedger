@@ -7750,6 +7750,546 @@
       "alignItems": "center",
       "padding": 48,
       "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf667",
+      "name": "expenses-details-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf668",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf669",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf670",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Expenses",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf671",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf672",
+      "name": "expenses-edit-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf673",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf674",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf675",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf676",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf677",
+      "name": "expenses-delete-expense-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf678",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf679",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf680",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf681",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf682",
+      "name": "expenses-details-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf683",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf684",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf685",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Expenses",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf686",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf687",
+      "name": "expenses-edit-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf688",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf689",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf690",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf691",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf692",
+      "name": "expenses-delete-expense-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf693",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf694",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf695",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf696",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf697",
+      "name": "expenses-details-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf698",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf699",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf700",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Expenses",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf701",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Expense details"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf702",
+      "name": "expenses-edit-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf703",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf704",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf705",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf706",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf7": {
+                  "content": "Edit expense"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "Groceries"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "127.50"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Whole Foods Market"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf707",
+      "name": "expenses-delete-expense-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf708",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf709",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf710",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf711",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete expense",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete expense?"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {

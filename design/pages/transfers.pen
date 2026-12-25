@@ -3338,6 +3338,699 @@
       "alignItems": "center",
       "padding": 48,
       "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf757",
+      "name": "transfers-details-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf758",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf759",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf760",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transfers",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf761",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf762",
+      "name": "transfers-edit-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf763",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf764",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf765",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf766",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf767",
+      "name": "transfers-delete-transfer-768",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf768",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf769",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf770",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf771",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 768,
+      "height": 900,
+      "x": 999,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf772",
+      "name": "transfers-details-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf773",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf774",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf775",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transfers",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf776",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf777",
+      "name": "transfers-edit-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf778",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf779",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf780",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf781",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf782",
+      "name": "transfers-delete-transfer-393",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf783",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf784",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf785",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf786",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": "fill_container",
+              "padding": 18,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 393,
+      "height": 852,
+      "x": 1847,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 16,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf787",
+      "name": "transfers-details-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf788",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf789",
+              "name": "Back to list",
+              "children": [
+                {
+                  "id": "lf790",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transfers",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf791",
+              "type": "ref",
+              "ref": "Z:lf514",
+              "name": "Details transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf500": {
+                  "content": "Transfer details"
+                },
+                "Z:lf501": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf505": {
+                  "content": "From"
+                },
+                "Z:lf508": {
+                  "content": "To"
+                },
+                "Z:lf509": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf502": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 2840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf792",
+      "name": "transfers-edit-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf793",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf794",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf795",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf796",
+              "type": "ref",
+              "ref": "Z:lf19",
+              "name": "Edit transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf1": {
+                  "fill": "$Z:color-bg-alt"
+                },
+                "Z:lf0": {
+                  "fill": "$Z:color-text-secondary"
+                },
+                "Z:lf5": {
+                  "fill": "$Z:color-primary"
+                },
+                "Z:lf4": {
+                  "fill": "$Z:color-white"
+                },
+                "Z:lf7": {
+                  "content": "Edit transfer"
+                },
+                "Z:lf16/Z:HSwj7": {
+                  "content": "Save Changes"
+                },
+                "Z:lf9/Z:NPRr6": {
+                  "content": "From"
+                },
+                "Z:lf11/Z:NPRr6": {
+                  "content": "To"
+                },
+                "Z:lf11/Z:CS4J9/Z:EY2An": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf12/Z:CS4J9/Z:EY2An": {
+                  "content": "1000.00"
+                },
+                "Z:lf15/Z:CS4J9/Z:EY2An": {
+                  "content": "Transfer to savings"
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 3840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
+    },
+    {
+      "type": "frame",
+      "id": "lf797",
+      "name": "transfers-delete-transfer-1440",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lf798",
+          "name": "Separate form page",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lf799",
+              "name": "Back to details",
+              "children": [
+                {
+                  "id": "lf800",
+                  "type": "ref",
+                  "ref": "Z:Z6gGa",
+                  "name": "Back",
+                  "content": "←  Transaction details",
+                  "fontSize": 14,
+                  "fill": "$Z:color-primary"
+                }
+              ],
+              "height": 44,
+              "alignItems": "center"
+            },
+            {
+              "id": "lf801",
+              "type": "ref",
+              "ref": "Z:lf531",
+              "name": "Delete transfer",
+              "width": 480,
+              "padding": 24,
+              "descendants": {
+                "Z:lf515": {
+                  "content": "Delete transfer?"
+                },
+                "Z:lf516": {
+                  "content": "$1,000.00"
+                },
+                "Z:lf520": {
+                  "content": "From"
+                },
+                "Z:lf523": {
+                  "content": "To"
+                },
+                "Z:lf524": {
+                  "content": "High-Yield Savings · USD"
+                },
+                "Z:lf517": {
+                  "content": "Transfer to savings"
+                },
+                "Z:lf526": {
+                  "content": "Main Checking will increase by $1,000.00 and High-Yield Savings will decrease by $1,000.00. This cannot be undone."
+                }
+              }
+            }
+          ],
+          "width": 480,
+          "layout": "vertical",
+          "gap": 12
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "x": -521,
+      "y": 4840,
+      "layout": "vertical",
+      "alignItems": "center",
+      "padding": 48,
+      "fill": "$Z:color-bg-alt"
     }
   ],
   "imports": {
