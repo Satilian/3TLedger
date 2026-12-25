@@ -12496,10 +12496,10 @@
               "height": 20,
               "children": [
                 {
-                  "type": "icon_font",
+                  "type": "icon",
                   "id": "lf8",
-                  "iconFontFamily": "lucide",
-                  "iconFontName": "chevron-down",
+                  "library": "lucide",
+                  "icon": "chevron-down",
                   "width": 18,
                   "height": 18,
                   "fill": "$color-text-secondary"
@@ -12533,10 +12533,10 @@
               "height": 20,
               "children": [
                 {
-                  "type": "icon_font",
+                  "type": "icon",
                   "id": "lf10",
-                  "iconFontFamily": "lucide",
-                  "iconFontName": "chevron-down",
+                  "library": "lucide",
+                  "icon": "chevron-down",
                   "width": 18,
                   "height": 18,
                   "fill": "$color-text-secondary"
@@ -12591,10 +12591,10 @@
               "height": 20,
               "children": [
                 {
-                  "type": "icon_font",
+                  "type": "icon",
                   "id": "lf13",
-                  "iconFontFamily": "lucide",
-                  "iconFontName": "calendar",
+                  "library": "lucide",
+                  "icon": "calendar",
                   "width": 18,
                   "height": 18,
                   "fill": "$color-text-secondary"
