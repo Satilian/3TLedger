@@ -205,6 +205,72 @@ func TestLedgerAPI(t *testing.T) {
 	if strings.Contains(request("GET", "/suggestions?type=income&q=Insurance", "", 200), "Insurance") {
 		t.Fatal("type filter")
 	}
-	check(goose.Down(sqlDB, "."))
-	check(goose.Down(sqlDB, "."))
+	var salary category
+	check(json.Unmarshal([]byte(request("POST", "", strings.NewReplacer("expense", "income", "My  Car", "Bonus").Replace(bodyCat), 201)), &salary))
+	base = "/api/v1/accounts"
+	var source, dest account
+	check(json.Unmarshal([]byte(request("POST", "", body, 201)), &source))
+	check(json.Unmarshal([]byte(request("POST", "", body, 201)), &dest))
+	base = "/api/v1/operations"
+	post := func(in transactionInput, status int) {
+		t.Helper()
+		data, err := json.Marshal(in)
+		check(err)
+		request("POST", "", string(data), status)
+	}
+	in := transactionInput{Account: source.ID, Category: personal.ID, Kind: "expense", Amount: "12.34", Date: "2026-04-12"}
+	for _, amount := range []string{"0.00", "-1", "0.001", "1e2"} {
+		bad := in
+		bad.Amount = amount
+		post(bad, 400)
+	}
+	post(in, 201)
+	in.Kind = "income"
+	post(in, 400)
+	in.Category = salary.ID
+	post(in, 201)
+	in.Kind = "transfer"
+	in.Category = ""
+	in.Destination = source.ID
+	post(in, 400)
+	in.Destination = dest.ID
+	exec("ALTER TABLE operations ADD CONSTRAINT fail_credit CHECK(type!='transfer_in')")
+	post(in, 503)
+	exec("ALTER TABLE operations DROP CONSTRAINT fail_credit")
+	post(in, 201)
+	var history []transaction
+	check(json.Unmarshal([]byte(request("GET", "", "", 200)), &history))
+	if len(history) != 3 || history[0].Destination != dest.ID {
+		t.Fatal(history)
+	}
+	check(db.QueryRow(ctx, "SELECT count(*) FROM transaction_outbox").Scan(&count))
+	if count != 3 {
+		t.Fatal(count)
+	}
+	user = "00000000-0000-0000-0000-000000000002"
+	post(in, 404)
+	if strings.TrimSpace(request("GET", "", "", 200)) != "[]" {
+		t.Fatal("history leaked")
+	}
+	user = "00000000-0000-0000-0000-000000000001"
+	base = "/api/v1/accounts"
+	for id, want := range map[string]string{source.ID: "-12512.84", dest.ID: "-12488.16"} {
+		var got account
+		check(json.Unmarshal([]byte(request("GET", "/"+id, "", 200)), &got))
+		if got.Balance != want {
+			t.Fatal(got)
+		}
+	}
+	base = "/api/v1/categories"
+	check(json.Unmarshal([]byte(request("GET", catPath, "", 200)), &personal))
+	if personal.Count != 1 || personal.Totals != "12.34 RUB" {
+		t.Fatal(personal)
+	}
+	if goose.Down(sqlDB, ".") == nil {
+		t.Fatal("rollback lost transactions")
+	}
+	exec("TRUNCATE transaction_outbox,operations,transactions")
+	for range 3 {
+		check(goose.Down(sqlDB, "."))
+	}
 }

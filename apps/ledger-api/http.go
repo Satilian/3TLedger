@@ -61,6 +61,8 @@ func (a ledgerAPI) authenticate(r *http.Request) (session, int) {
 
 func (a ledgerAPI) register(mux *http.ServeMux) {
 	for pattern, event := range map[string]string{
+		"GET /api/v1/operations":                    "history",
+		"POST /api/v1/operations":                   "post_operation",
 		"GET /api/v1/categories/suggestions":        "suggestions",
 		"GET /api/v1/categories":                    "categories",
 		"GET /api/v1/categories/{id}":               "category",
@@ -103,6 +105,18 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 		return
 	}
 	switch event {
+	case "history":
+		out, err = a.history(ctx, s.User.ID)
+	case "post_operation":
+		var in transactionInput
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
+		decoder.DisallowUnknownFields()
+		if decoder.Decode(&in) != nil || decoder.Decode(new(json.RawMessage)) != io.EOF {
+			err = invalid
+			break
+		}
+		status = 201
+		out, err = a.postOperation(ctx, s.User.ID, in)
 	case "suggestions", "categories", "category", "category_created", "category_updated", "category_archived", "category_restored":
 		if event == "category_created" {
 			status = 201

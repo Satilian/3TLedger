@@ -75,6 +75,8 @@ const colors = {
 };
 type Kind = "expense" | "income";
 type Item = {
+  count: number;
+  totals: string;
   id: string;
   categoryId: string;
   type: Kind;
@@ -501,10 +503,10 @@ export function Categories() {
                 ) : (
                   <div className="cat-row">
                     <small>
-                      Transactions <b>0</b>
+                      Transactions <b>{i.count}</b>
                     </small>
                     <small>
-                      Total <b>0.00</b>
+                      Total <b>{i.totals || "0.00"}</b>
                     </small>
                   </div>
                 )}

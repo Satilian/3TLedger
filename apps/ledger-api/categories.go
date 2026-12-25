@@ -27,12 +27,19 @@ type category struct {
 	Status  string `json:"status"`
 	Private bool   `json:"private"`
 	Order   int32  `json:"sortOrder"`
+	Count   int64  `json:"count"`
+	Totals  string `json:"totals"`
 }
 
 const categorySelect = `SELECT coalesce(u.id::text,''),c.id::text,c.type,coalesce(u.name,t.name,c.name),
 coalesce(u.icon,c.icon),coalesce(u.color,c.color),
 CASE WHEN u.id IS NULL THEN 'available' WHEN u.archived_at IS NULL THEN 'active' ELSE 'archived' END,
-c.owner_id IS NOT NULL, coalesce(u.sort_order,0)
+c.owner_id IS NOT NULL, coalesce(u.sort_order,0),
+(SELECT count(*) FROM transactions WHERE category_id=u.id),
+coalesce((SELECT string_agg(total, ', ' ORDER BY currency) FROM (
+ SELECT a.currency,trim_scale(sum(x.amount))::text||' '||a.currency AS total
+ FROM transactions x JOIN accounts a ON a.id=x.account_id WHERE x.category_id=u.id GROUP BY a.currency
+) amounts),'')
 FROM categories c LEFT JOIN user_categories u ON u.category_id=c.id AND u.user_id=$1
 LEFT JOIN category_translations t ON t.category_id=c.id AND t.locale=$2
 WHERE (c.owner_id IS NULL OR c.owner_id=$1) `

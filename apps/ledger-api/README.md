@@ -71,3 +71,33 @@ name containing `DATABASE_URL`, and `APP_HOST` to the application hostname.
 The Helm pre-install/pre-upgrade Job runs the embedded Goose migrations.
 Deploy ledger-api before the frontend. Check `/health/ready` on the service
 and the authenticated accounts list through the same-origin API gateway.
+
+## Transactions
+
+Apply migration 00003 before deploying the API. GET /api/v1/operations returns
+the signed-in user's transaction history, newest operation date first. Opening
+balances are excluded. A transfer appears once. History currently has no paging.
+
+POST /api/v1/operations uses the same session, Origin and CSRF checks as accounts.
+Example expense body:
+
+```json
+{
+  "type": "expense",
+  "accountId": "00000000-0000-0000-0000-000000000001",
+  "categoryId": "00000000-0000-0000-0000-000000000002",
+  "amount": "12.34",
+  "date": "2026-04-12",
+  "note": "Lunch"
+}
+```
+
+Use the active user category's **id** from GET /api/v1/categories. Its type must
+match income or expense. For a transfer supply destinationId instead of categoryId.
+Both accounts must be active, distinct and use the same currency. Amounts are
+positive decimal strings. The server assigns signs to the account postings.
+POST returns 201 with the transaction ID and fields. Check history before retrying
+a request with an unknown outcome, as repeated submissions create new entries.
+
+Postings and the transaction.created outbox row commit together. Delivery to the
+event broker is pending. Migration rollback refuses to discard posted transactions.
