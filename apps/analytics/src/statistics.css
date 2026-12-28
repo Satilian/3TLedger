@@ -1,0 +1,253 @@
+.ledger-statistics {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: #586579;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ledger-statistics :is(header, .st-controls) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ledger-statistics :is(h1, h2) {
+  font-family: var(--shell-heading-font, Georgia, serif);
+  margin: 0;
+  color: #111827;
+  line-height: 1.3;
+}
+.ledger-statistics h1 {
+  font-size: 30px;
+}
+.ledger-statistics h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.ledger-statistics :is(article, select, [role="group"]) {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+.ledger-statistics :is(select, [role="group"]) {
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.ledger-statistics :is(button, select) {
+  font: 600 13px system-ui;
+  color: #475569;
+  cursor: pointer;
+}
+.ledger-statistics select {
+  height: 46px;
+  padding: 0 10px;
+}
+.ledger-statistics button {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 0 10px;
+  min-height: 36px;
+}
+.ledger-statistics button:hover {
+  background: #eef2ff;
+}
+.ledger-statistics button[aria-pressed="true"] {
+  color: white;
+  background: #5558dc;
+}
+.st-cards,
+.st-pair {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.st-cards article {
+  padding: 16px;
+  font-size: 13px;
+}
+.st-cards strong {
+  display: block;
+  color: #111827;
+  font-size: clamp(17px, 4cqw, 22px);
+  margin-top: 4px;
+}
+.st-chart {
+  position: relative;
+  display: flex;
+  height: 180px;
+  margin: 30px 0 40px 64px;
+  font-size: 11px;
+}
+.st-grid,
+.st-chart svg {
+  position: absolute;
+  width: 100%;
+  left: 0;
+}
+.st-grid {
+  border-top: 1px dashed #dbe2ec;
+}
+.st-grid span {
+  position: absolute;
+  right: calc(100% + 7px);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.st-group {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 4%;
+  position: relative;
+}
+.st-group i {
+  width: 36%;
+  max-width: 32px;
+  background: #10b981;
+  border-radius: 4px 4px 0 0;
+}
+.st-group i + i {
+  background: #ef4444;
+}
+.st-group span {
+  position: absolute;
+  top: 105%;
+}
+.st-chart svg {
+  height: 100%;
+  overflow: visible;
+}
+.st-chart b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #6366f1;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+.st-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 13px;
+}
+.st-legend span:before,
+.st-rank i {
+  content: "";
+  display: inline-block;
+  background: #10b981;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex: none;
+}
+.st-legend span + span:before {
+  background: #ef4444;
+}
+.st-rank {
+  margin-top: 16px;
+  font-size: 13px;
+}
+.st-rank > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-rank span {
+  flex: 1;
+  color: #111827;
+}
+.st-rank b {
+  color: #111827;
+  max-width: 50%;
+}
+.st-rank > div + div,
+.st-rank > div + div div {
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+.st-scroll {
+  overflow: auto;
+  margin-top: 14px;
+}
+.ledger-statistics table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-statistics :is(th, td) {
+  padding: 12px 8px;
+  text-align: right;
+  border-bottom: 1px solid #eef2f7;
+}
+.ledger-statistics th:first-child {
+  text-align: left;
+}
+.ledger-statistics thead {
+  background: #f8fafc;
+}
+.ledger-statistics td:first-of-type {
+  color: #047857;
+}
+.ledger-statistics td:nth-of-type(2) {
+  color: #be3030;
+}
+.ledger-statistics td span {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 4px 9px;
+  border-radius: 16px;
+}
+@container (min-width:800px) {
+  .st-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .st-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:600px) {
+  .ledger-statistics article {
+    padding: 14px;
+  }
+  .st-cards article {
+    padding: 12px;
+  }
+  .st-chart {
+    height: 150px;
+    font-size: 10px;
+    margin-left: 55px;
+  }
+  .st-chart:has(.st-group:nth-child(13)) .st-group span {
+    transform: rotate(-55deg);
+    top: 108%;
+  }
+  .ledger-statistics :is(td, th) {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+}

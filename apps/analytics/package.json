@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/*.test.ts",
     "start": "pnpm build && dotenvx run -- pnpm server",
     "build": "rsbuild build",
     "dev": "rsbuild dev",
