@@ -108,3 +108,23 @@ The transaction, all affected postings and the corresponding outbox event
 (transaction.created, transaction.updated or transaction.deleted) commit together.
 Deletion retains the last snapshot in the outbox. Delivery to the event broker
 is pending. Migration rollback refuses to discard historical events.
+
+## Monthly budgets
+
+Apply migration 00005 before deploying Ledger. The gateway forwards the specific
+`/api/v1/budgets/monthly` path to Ledger so that actual spending is read directly
+from current transactions. Other budget routes keep their existing upstream.
+
+GET `/api/v1/budgets/monthly?month=2026-07&currency=USD&locale=en` returns the
+user's expense categories, decimal string limits and actual expenses, available
+account currencies, decimal scale and CSRF token. The default is the first
+currency alphabetically. With no accounts the response is `{"currencies":[]}`.
+Expenses without limits count toward spending. Transfers and income are excluded.
+
+PUT `/api/v1/budgets/monthly/{userCategoryId}?month=2026-07&currency=USD`
+with `{"amount":"250.00"}` sets a positive limit. DELETE removes the limit.
+Both require Origin and X-CSRF-Token and return the updated plan.
+A month without its own plan inherits the most recent preceding snapshot for
+that currency. Its first edit saves a separate snapshot, even after removing
+the last limit. Changes affect subsequent months up to the next saved plan.
+Rollback requires an empty monthly_budgets table.

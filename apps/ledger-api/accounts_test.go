@@ -239,6 +239,49 @@ func TestLedgerAPI(t *testing.T) {
 	exec("ALTER TABLE operations DROP CONSTRAINT fail_credit")
 	post(in, 201)
 	var history []transaction
+	base = "/api/v1/budgets/monthly"
+	april := "?month=2026-04&currency=RUB"
+	may := "?month=2026-05&currency=RUB"
+	for _, amount := range []string{"0", "-1", "0.001", "1e2"} {
+		request("PUT", catPath+april, `{"amount":"`+amount+`"}`, 400)
+	}
+	request("GET", "?month=2026-13", "", 400)
+	request("PUT", "/"+salary.ID+april, `{"amount":"10"}`, 404)
+	token = ""
+	request("PUT", catPath+april, `{"amount":"10"}`, 403)
+	token = "token"
+	assertPlan := func(path, spent, limit string, inherited bool) {
+		t.Helper()
+		var plan struct {
+			Lines     []budgetLine
+			Inherited bool
+		}
+		check(json.Unmarshal([]byte(request("GET", path, "", 200)), &plan))
+		for _, line := range plan.Lines {
+			if line.ID == personal.ID {
+				if line.Spent != spent || line.Limit != limit || plan.Inherited != inherited {
+					t.Fatalf("unexpected plan %s %+v", path, plan)
+				}
+				return
+			}
+		}
+		t.Fatal("missing expense category")
+	}
+	assertPlan(april, "12.34", "", false)
+	request("PUT", catPath+april, `{"amount":"10"}`, 200)
+	assertPlan(may, "0", "10", true)
+	request("PUT", catPath+may, `{"amount":"25"}`, 200)
+	assertPlan(april, "12.34", "10", false)
+	user = "00000000-0000-0000-0000-000000000002"
+	base = "/api/v1/accounts"
+	request("POST", "", body, 201)
+	base = "/api/v1/budgets/monthly"
+	request("PUT", catPath+april, `{"amount":"99"}`, 404)
+	user = "00000000-0000-0000-0000-000000000001"
+	request("DELETE", catPath+may, "", 200)
+	assertPlan(may, "0", "", false)
+	assertPlan(april, "12.34", "10", false)
+	base = "/api/v1/operations"
 	check(json.Unmarshal([]byte(request("GET", "", "", 200)), &history))
 	if len(history) != 3 || history[0].Destination != dest.ID {
 		t.Fatal(history)
@@ -316,6 +359,11 @@ func TestLedgerAPI(t *testing.T) {
 	request("DELETE", "/"+history[0].ID, "", 200)
 	checkBalance(source.ID, "-12500.5")
 	checkBalance(dest.ID, "-12500.5")
+	if goose.Down(sqlDB, ".") == nil {
+		t.Fatal("rollback lost budgets")
+	}
+	exec("TRUNCATE monthly_budgets")
+	check(goose.Down(sqlDB, "."))
 	if goose.Down(sqlDB, ".") == nil {
 		t.Fatal("rollback lost transactions")
 	}

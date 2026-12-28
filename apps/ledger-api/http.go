@@ -64,6 +64,9 @@ func (a ledgerAPI) register(mux *http.ServeMux) {
 		"PUT /api/v1/operations/{id}":               "edit_operation",
 		"DELETE /api/v1/operations/{id}":            "delete_operation",
 		"GET /api/v1/operations":                    "history",
+		"GET /api/v1/budgets/monthly":               "budget",
+		"PUT /api/v1/budgets/monthly/{id}":          "budget",
+		"DELETE /api/v1/budgets/monthly/{id}":       "budget",
 		"POST /api/v1/operations":                   "post_operation",
 		"GET /api/v1/categories/suggestions":        "suggestions",
 		"GET /api/v1/categories":                    "categories",
@@ -107,6 +110,8 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 		return
 	}
 	switch event {
+	case "budget":
+		out, err = a.monthlyBudget(ctx, s, r)
 	case "history":
 		out, err = a.history(ctx, s.User.ID)
 	case "delete_operation":
@@ -158,6 +163,9 @@ func (a ledgerAPI) serve(w http.ResponseWriter, r *http.Request, event string) {
 		out, err = a.save(ctx, s.User.ID, id, m)
 	}
 	switch {
+	case errors.Is(err, badBudget):
+		http.Error(w, err.Error(), 400)
+		return
 	case errors.Is(err, categoryConflict):
 		http.Error(w, err.Error(), 409)
 		return
