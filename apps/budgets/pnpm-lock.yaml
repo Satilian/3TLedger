@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@satilian/plugin-mf':
-        specifier: ^1.0.1
-        version: 1.0.1(@rsbuild/core@2.3.3)(@types/react@19.3.0)(react@19.3.1)
+        specifier: ^1.0.2
+        version: 1.0.2(@rsbuild/core@2.3.3)(@types/react@19.3.0)(react@19.3.1)
       '@types/cors':
         specifier: ^2.8.19
         version: 2.8.19
@@ -231,8 +231,8 @@ packages:
       '@rspack/core':
         optional: true
 
-  '@satilian/plugin-mf@1.0.1':
-    resolution: {integrity: sha512-KBdkw7yBNpctYNPRlivZULZX1/EGemyZ/SRBYViyxCMZkshDYc3vDC54MaDoYy78FzX75wXlimC+KW7bthBaRg==}
+  '@satilian/plugin-mf@1.0.2':
+    resolution: {integrity: sha512-mefD9Gr2bcPVNxLcyVEsUIRhxp4fUAEmaKsh9OV/lM539JHEjQPIKMz1vso1iFVOBHI0iutEE9WlrOde0YTJ1g==}
     hasBin: true
     peerDependencies:
       '@rsbuild/core': ^2.2.1
@@ -1029,7 +1029,7 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.3(@swc/helpers@0.5.24)
 
-  '@satilian/plugin-mf@1.0.1(@rsbuild/core@2.3.3)(@types/react@19.3.0)(react@19.3.1)':
+  '@satilian/plugin-mf@1.0.2(@rsbuild/core@2.3.3)(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
       '@rsbuild/core': 2.3.3
       '@types/react': 19.3.0

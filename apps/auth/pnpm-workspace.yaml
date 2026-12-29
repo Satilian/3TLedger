@@ -1,2 +1,4 @@
 allowBuilds:
   core-js: true
+minimumReleaseAgeExclude:
+  - '@satilian/plugin-mf@1.0.2'
